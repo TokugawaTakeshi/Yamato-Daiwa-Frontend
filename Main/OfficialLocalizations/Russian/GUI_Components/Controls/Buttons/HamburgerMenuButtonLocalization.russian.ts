@@ -1,7 +1,7 @@
-import type { HamburgerMenuButtonLocalization } from "@yamato-daiwa/frontend";
+import type { HamburgerMenuButtonBase as HamburgerMenuButton } from "@yamato-daiwa/frontend";
 
 
-export const HamburgerMenuButtonYDF_GUI_ComponentLocalization__Russian: HamburgerMenuButtonLocalization = {
+export const HamburgerMenuButtonYDF_GUI_ComponentLocalization__Russian: HamburgerMenuButton.Localization = {
   defaultLabel: "Меню",
   defaultAccessibilityGuidance: "Меню"
 };

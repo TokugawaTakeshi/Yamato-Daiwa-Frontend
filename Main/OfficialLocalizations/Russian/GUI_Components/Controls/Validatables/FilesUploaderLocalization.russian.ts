@@ -1,7 +1,7 @@
-import type { FilesUploaderLocalization } from "@yamato-daiwa/frontend";
+import type { FilesUploaderBase as FilesUploader } from "@yamato-daiwa/frontend";
 
 
-export const FilesUploaderYDF_GUI_ComponentLocalization__Russian: FilesUploaderLocalization = {
+export const FilesUploaderYDF_GUI_ComponentLocalization__Russian: FilesUploader.Localization = {
 
   processingsStatusesTable: {
     headers: {

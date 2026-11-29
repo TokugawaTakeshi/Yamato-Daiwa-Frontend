@@ -1,7 +1,7 @@
-import type { ValidatableControlShellLocalization } from "@yamato-daiwa/frontend";
+import type { ValidatableControlShellBase as ValidatableControlShell } from "@yamato-daiwa/frontend";
 
 
-export const ValidatableControlShellYDF_GUI_ComponentLocalization__Russian: ValidatableControlShellLocalization = {
+export const ValidatableControlShellYDF_GUI_ComponentLocalization__Russian: ValidatableControlShell.Localization = {
   requirementBadges: {
     required: "Обязательное поле",
     optional: "Необязательное поле"

@@ -1,4 +1,4 @@
-import type { NumberBox } from "@yamato-daiwa/frontend";
+import type { NumberBoxBase as NumberBox } from "@yamato-daiwa/frontend";
 
 
 export const NumberBoxYDF_GUI_ComponentLocalization__Russian: NumberBox.Localization = {

@@ -1,7 +1,7 @@
-import type { DateTimePickerLocalization } from "@yamato-daiwa/frontend";
+import type { DateTimePickerBase as DateTimePicker } from "@yamato-daiwa/frontend";
 
 
-export const DateTimePickerYDF_GUI_ComponentLocalization__Japanese: DateTimePickerLocalization = {
+export const DateTimePickerYDF_GUI_ComponentLocalization__Japanese: DateTimePicker.Localization = {
 
   dialog: {
 

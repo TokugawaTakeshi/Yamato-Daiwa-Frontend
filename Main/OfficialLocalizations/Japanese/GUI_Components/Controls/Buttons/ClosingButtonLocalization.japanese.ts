@@ -1,7 +1,7 @@
-import type { ClosingButtonLocalization } from "@yamato-daiwa/frontend";
+import type { ClosingButtonBase as ClosingButton } from "@yamato-daiwa/frontend";
 
 
-export const ClosingButtonYDF_GUI_ComponentLocalization__Japanese: ClosingButtonLocalization = {
+export const ClosingButtonYDF_GUI_ComponentLocalization__Japanese: ClosingButton.Localization = {
   defaultLabel: "閉じる",
   defaultAccessibilityGuidance: "閉じる"
 };
