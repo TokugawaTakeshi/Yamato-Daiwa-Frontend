@@ -40,6 +40,9 @@ public partial class HamburgerMenuButton :
   public string? accessibilityGuidance { get; set; }
   
   
+  /* ━━━ Events Handling ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  [Microsoft.AspNetCore.Components.Parameter]
+  public Microsoft.AspNetCore.Components.EventCallback<Microsoft.AspNetCore.Components.Web.MouseEventArgs> onClick { get; set; }
   
   
   /* ━━━ Theming ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -126,7 +129,7 @@ public partial class HamburgerMenuButton :
     HamburgerMenuButton.CustomDecorativeVariations = customDecorativeVariations;
   }
 
-  protected string _decorativeVariation = null!;
+  protected string _decorativeVariation = nameof(HamburgerMenuButton.StandardDecorativeVariations.regular);
 
   [Microsoft.AspNetCore.Components.Parameter]
   [Microsoft.AspNetCore.Components.EditorRequired]

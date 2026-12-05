@@ -5,8 +5,9 @@
 <button 
   type="button"
   class=@classAttributeValueForRootElement
-  aria-label=@(noLabel ? (accessibilityGuidance ?? localization.defaultAccessibilityGuidance) : null)  
+  aria-label=@(noLabel ? (accessibilityGuidance ?? localization.defaultAccessibilityGuidance) : null)
   @attributes=@rootElementHTML_Attributes?.DeleteOnePairFromSwallowCopy("class").UpdatedDictionary
+  @onclick=@onClick
 >
   
   <span 

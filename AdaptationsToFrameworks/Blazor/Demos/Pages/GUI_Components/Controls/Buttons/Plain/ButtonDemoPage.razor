@@ -1,4 +1,4 @@
-﻿@page "/Button"
+﻿@page "/gui_components/controls/buttons/plain"
 
 @using YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain
 @using YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain.LoadingPlaceholder
@@ -10,284 +10,290 @@
 <div class="YDF_Gallery">
   
   <h1 class="Heading1">Button Component Demos</h1>
-  
-  @* ━━━ Minimal ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Minimal</h2>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            HTML_Type=@Button.HTML_Types.inputButton
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
-  
-  @* ━━━ Long Labels ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Long Labels</h2>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            label=@textOverflowSafetyTest
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            label=@textOverflowSafetyTest
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>
-          <Button
-            label=@textOverflowSafetyTest
-            HTML_Type=@Button.HTML_Types.inputButton
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
-  
-  @* ━━━ Prepended SVG Icons ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Prepended SVG Icons</h2>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            label="Like!"
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          >
-            <PrependedSVG_Icon>
-              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
-            </PrependedSVG_Icon>
-          </Button>
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            label="Like!"
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          >
-            <PrependedSVG_Icon>
-              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
-            </PrependedSVG_Icon>
-          </Button>
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>Unavailable</dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
-  
-  @* ━━━ Appended SVG Icons ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Appended SVG Icons</h2>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            label="Like!"
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          >
-            <AppendedSVG_Icon>
-              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
-            </AppendedSVG_Icon>
-          </Button>
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            label="Like!"
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          >
-            <AppendedSVG_Icon>
-              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
-            </AppendedSVG_Icon>
-          </Button>
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>Unavailable</dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
-  
-  @* ━━━ Lone SVG Icons ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Lone SVG Icons</h2>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            accessibilityGuidance="Like this video"
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          >
-            <LoneSVG_Icon>
-              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
-            </LoneSVG_Icon>
-          </Button>
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            accessibilityGuidance="Like this video"
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            decorativeVariation=@context.decorativeVariationValue
-          >
-            <LoneSVG_Icon>
-              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
-            </LoneSVG_Icon>
-          </Button>
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>Unavailable</dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
 
-  @* ━━━  Custom SVG Icon ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Custom SVG Icon</h2>
+  @if (partials.minimal) {
+    @* ━━━ Minimal ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Minimal</h2>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            HTML_Type=@Button.HTML_Types.inputButton
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+  }
+
+  @if (partials.longLabels) {
+    @* ━━━ Long Labels ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Long Labels</h2>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            label=@textOverflowSafetyTest
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            label=@textOverflowSafetyTest
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>
+          <Button
+            label=@textOverflowSafetyTest
+            HTML_Type=@Button.HTML_Types.inputButton
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+  }
+
+  @if (partials.prependedSVG_Icons) {
+    @* ━━━ Prepended SVG Icons ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Prepended SVG Icons</h2>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            label="Like!"
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          >
+            <PrependedSVG_Icon>
+              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
+            </PrependedSVG_Icon>
+          </Button>
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            label="Like!"
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          >
+            <PrependedSVG_Icon>
+              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
+            </PrependedSVG_Icon>
+          </Button>
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>Unavailable</dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+  }
+
+  @if (partials.appendedSVG_Icons) {
+    @* ━━━ Appended SVG Icons ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Appended SVG Icons</h2>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            label="Like!"
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          >
+            <AppendedSVG_Icon>
+              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
+            </AppendedSVG_Icon>
+          </Button>
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            label="Like!"
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          >
+            <AppendedSVG_Icon>
+              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
+            </AppendedSVG_Icon>
+          </Button>
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>Unavailable</dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+  }
+
+  @if (partials.loneSVG_Icons) {
+    @* ━━━ Lone SVG Icons ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Lone SVG Icons</h2>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            accessibilityGuidance="Like this video"
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          >
+            <LoneSVG_Icon>
+              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
+            </LoneSVG_Icon>
+          </Button>
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            accessibilityGuidance="Like this video"
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+          >
+            <LoneSVG_Icon>
+              <HeartIcon__Filled class="Button--YDF-SVG_Icon"/>
+            </LoneSVG_Icon>
+          </Button>
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>Unavailable</dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+  }
+
+  @if (partials.customIcons) {
+    @* ━━━  Custom SVG Icon ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Custom SVG Icon</h2>
    
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -339,13 +345,26 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
+  }
 
-  
-  @* ━━━ Geometric Modifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Geometric Modifiers</h2>
-  
-  @* ─── Pill Shape ───────────────────────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">Pill Shape</h3>
+  @if (
+    partials.pillShapeGeometricModifier ||
+    partials.squareShapeGeometricModifier ||
+    partials.squareShapeUnlessOverflowedGeometricModifier ||
+    partials.singleLineGeometricModifier ||
+    partials.noLeftBorderAndRoundingsGeometricModifier ||
+    partials.noRightBorderAndRoundingsGeometricModifier ||
+    partials.noTopBorderAndRoundingsGeometricModifier ||
+    partials.noBottomBorderAndRoundingsGeometricModifier ||
+    partials.noRoundingsGeometricModifier ||
+    partials.horizontallyShrinkableGeometricModifier
+  ) {
+    @* ━━━ Geometric Modifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Geometric Modifiers</h2>
+
+    @if (partials.pillShapeGeometricModifier) {
+      @* ─── Pill Shape ───────────────────────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">Pill Shape</h3>
    
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -400,10 +419,11 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ─── Square Shape ─────────────────────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading2">Square Shape</h3>
+    }
+
+    @if (partials.squareShapeGeometricModifier) {
+      @* ─── Square Shape ─────────────────────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading2">Square Shape</h3>
    
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -467,10 +487,11 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
+    }
 
-  @* ─── Square Shape Unless Overflowed ───────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading2">Square Shape Unless Overflowed</h3>
+    @if (partials.squareShapeUnlessOverflowedGeometricModifier) {
+      @* ─── Square Shape Unless Overflowed ───────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading2">Square Shape Unless Overflowed</h3>
    
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -571,10 +592,11 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
+    }
 
-  @* ─── Single Line ──────────────────────────────────────────────────────────────────────────────────────────────── *@
-  <h2 class="Heading2">Single Line</h2>
+    @if (partials.singleLineGeometricModifier) {
+      @* ─── Single Line ──────────────────────────────────────────────────────────────────────────────────────────────── *@
+      <h2 class="Heading2">Single Line</h2>
    
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -629,184 +651,11 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ─── No Left Border and Roundings ─────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">No Left Border and Roundings</h3>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noLeftBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noLeftBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            HTML_Type=@Button.HTML_Types.inputButton
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noLeftBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
-  
-  @* ─── No Right Border and Roundings ────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">No Right Border and Roundings</h3>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noRightBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noRightBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            HTML_Type=@Button.HTML_Types.inputButton
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noRightBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
-  
-  @* ─── No Top Border and Roundings ──────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">No Top Border and Roundings</h3>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noTopBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noTopBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            HTML_Type=@Button.HTML_Types.inputButton
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noTopBorderAndRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
+    }
 
-  @* ─── No Bottom Border and Roundings ───────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">No Bottom Border and Roundings</h3>
+    @if (partials.noLeftBorderAndRoundingsGeometricModifier) {
+      @* ─── No Left Border and Roundings ─────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">No Left Border and Roundings</h3>
    
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -827,7 +676,7 @@
             label="Click 押下"
             theme=@context.themeValue
             geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noBottomBorderAndRoundings ])
+            geometricModifiers=@([ Button.GeometricModifiers.noLeftBorderAndRoundings ])
             decorativeVariation=@context.decorativeVariationValue
           />
         </dd>
@@ -841,7 +690,7 @@
             mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
             theme=@context.themeValue
             geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noBottomBorderAndRoundings ])
+            geometricModifiers=@([ Button.GeometricModifiers.noLeftBorderAndRoundings ])
             decorativeVariation=@context.decorativeVariationValue
           />
         </dd>
@@ -853,7 +702,7 @@
             HTML_Type=@Button.HTML_Types.inputButton
             theme=@context.themeValue
             geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noBottomBorderAndRoundings ])
+            geometricModifiers=@([ Button.GeometricModifiers.noLeftBorderAndRoundings ])
             decorativeVariation=@context.decorativeVariationValue
           />
         </dd>
@@ -861,68 +710,247 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ─── No Roundings ─────────────────────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">No Roundings</h3>
-   
-  <ThemesShowcase
-    themes=@typeof(Button.StandardThemes)
-    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
-    geometricVariations=@typeof(Button.StandardGeometricVariations)
-    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
-    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
-    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
-    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
-  >
-    <ComponentSlot>
-      <dl class="ButtonGallery-PseudoTable">
-        
-        <dt>Button</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Link</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            externalURI="https://frontend.yamato-daiwa.com/"
-            mustOpenLinkInNewTab=@true
-            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-        <dt>Input</dt>
-        <dd>
-          <Button
-            label="Click 押下"
-            HTML_Type=@Button.HTML_Types.inputButton
-            theme=@context.themeValue
-            geometricVariation=@context.geometricVariationValue
-            geometricModifiers=@([ Button.GeometricModifiers.noRoundings ])
-            decorativeVariation=@context.decorativeVariationValue
-          />
-        </dd>
-        
-      </dl>
-    </ComponentSlot>
-  </ThemesShowcase>
-  
+    }
 
-  @* ─── Horizontally Shrinkable ──────────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">Horizontally Shrinkable</h3>
+    @if (partials.noRightBorderAndRoundingsGeometricModifier) {
+      @* ─── No Right Border and Roundings ────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">No Right Border and Roundings</h3>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noRightBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noRightBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            HTML_Type=@Button.HTML_Types.inputButton
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noRightBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+    }
+
+    @if (partials.noTopBorderAndRoundingsGeometricModifier) {
+      @* ─── No Top Border and Roundings ──────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">No Top Border and Roundings</h3>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noTopBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noTopBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            HTML_Type=@Button.HTML_Types.inputButton
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noTopBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+    }
+
+    @if (partials.noBottomBorderAndRoundingsGeometricModifier) {
+      @* ─── No Bottom Border and Roundings ───────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">No Bottom Border and Roundings</h3>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noBottomBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noBottomBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            HTML_Type=@Button.HTML_Types.inputButton
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noBottomBorderAndRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+    }
+
+    @if (partials.noRoundingsGeometricModifier) {
+      @* ─── No Roundings ─────────────────────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">No Roundings</h3>
+   
+  <ThemesShowcase
+    themes=@typeof(Button.StandardThemes)
+    themeKeyLabelPrefix=@ButtonDemoPage.THEME_KEY_LABEL_PREFIX
+    geometricVariations=@typeof(Button.StandardGeometricVariations)
+    geometricVariationLabelPrefix=@ButtonDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariations=@typeof(Button.StandardDecorativeVariations)
+    decorativeVariationLabelPrefix=@ButtonDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+    decorativeVariationsListItemAdditionalCSS_Classes=@([ "ButtonGallery-DecorativeVariationsListItem" ])
+    decorativeVariationSkippingCondition="mustSkipDecorativeVariation"
+  >
+    <ComponentSlot>
+      <dl class="ButtonGallery-PseudoTable">
+        
+        <dt>Button</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Link</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            externalURI="https://frontend.yamato-daiwa.com/"
+            mustOpenLinkInNewTab=@true
+            mustRequestNotFollowLinkForCrawlingToSearchEngine=@true
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+        <dt>Input</dt>
+        <dd>
+          <Button
+            label="Click 押下"
+            HTML_Type=@Button.HTML_Types.inputButton
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Button.GeometricModifiers.noRoundings ])
+            decorativeVariation=@context.decorativeVariationValue
+          />
+        </dd>
+        
+      </dl>
+    </ComponentSlot>
+  </ThemesShowcase>
+    }
+
+    @if (partials.horizontallyShrinkableGeometricModifier) {
+      @* ─── Horizontally Shrinkable ──────────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">Horizontally Shrinkable</h3>
    
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -977,13 +1005,20 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ━━━ Decorative Modifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Decorative Modifiers</h2>
-  
-  @* ─── Borders Disguising ───────────────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">Borders Disguising</h3>
+    }
+  }
+
+  @if (
+    partials.bordersDisguisingDecorativeModifier ||
+    partials.noBackgroundDecorativeModifier ||
+    partials.noBackgroundInDefaultStateDecorativeModifier
+  ) {
+    @* ━━━ Decorative Modifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Decorative Modifiers</h2>
+
+    @if (partials.bordersDisguisingDecorativeModifier) {
+      @* ─── Borders Disguising ───────────────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">Borders Disguising</h3>
   
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -1038,10 +1073,11 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ─── No Background ────────────────────────────────────────────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">No Background</h3>
+    }
+
+    @if (partials.noBackgroundDecorativeModifier) {
+      @* ─── No Background ────────────────────────────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">No Background</h3>
   
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -1096,10 +1132,11 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ─── No Background in Default State Decorative Modifier ───────────────────────────────────────────────────────── *@
-  <h3 class="Heading3">No Background in Default State Decorative Modifier</h3>
+    }
+
+    @if (partials.noBackgroundInDefaultStateDecorativeModifier) {
+      @* ─── No Background in Default State Decorative Modifier ───────────────────────────────────────────────────────── *@
+      <h3 class="Heading3">No Background in Default State Decorative Modifier</h3>
   
   <ThemesShowcase
     themes=@typeof(Button.StandardThemes)
@@ -1175,10 +1212,12 @@
       </dl>
     </ComponentSlot>
   </ThemesShowcase>
-  
+    }
+  }
 
-  @* ━━━ Loading Placeholder ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Loading Placeholder</h2>
+  @if (partials.loadingPlaceholder) {
+    @* ━━━ Loading Placeholder ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Loading Placeholder</h2>
 
   <div class="ButtonGallery-LinearFlow">
 
@@ -1201,5 +1240,6 @@
     />
 
   </div>
+  }
 
 </div>

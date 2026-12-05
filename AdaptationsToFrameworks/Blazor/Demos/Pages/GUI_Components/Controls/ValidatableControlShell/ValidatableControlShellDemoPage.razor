@@ -1,4 +1,4 @@
-﻿@page "/ValidatableControlShell"
+﻿@page "/gui_components/controls/validatable_control_shell"
 
 @using YamatoDaiwa.Frontend.GUI_Components.Controls.ValidatableControlShell
 @using YamatoDaiwa.Frontend.GUI_Components.Controls.ValidatableControlShell.LoadingPlaceholder
@@ -8,9 +8,10 @@
 <div class="YDF_Gallery">
   
   <h1 class="Heading1">ValidatableControlShell Component Demos</h1>
-  
-  @* ━━━ Minimal ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Minimal</h2>
+
+  @if (partials.minimal) {
+    @* ━━━ Minimal ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Minimal</h2>
   
   <ThemesShowcase
     themes=@typeof(ValidatableControlShell.StandardThemes)
@@ -30,10 +31,11 @@
       </ValidatableControlShell>
     </ComponentSlot>
   </ThemesShowcase>
+  }
 
-
-  @* ━━━ Labels ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Labels</h2>
+  @if (partials.labels) {
+    @* ━━━ Labels ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Labels</h2>
   
   <ThemesShowcase
     themes=@typeof(ValidatableControlShell.StandardThemes)
@@ -54,10 +56,11 @@
       </ValidatableControlShell>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ━━━ Guidances ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Guidances</h2>
+  }
+
+  @if (partials.guidances) {
+    @* ━━━ Guidances ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Guidances</h2>
   
   <ThemesShowcase
     themes=@typeof(ValidatableControlShell.StandardThemes)
@@ -78,10 +81,11 @@
       </ValidatableControlShell>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ━━━ Labels and Guidances ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Labels and Guidances</h2>
+  }
+
+  @if (partials.labelsAndGuidances) {
+    @* ━━━ Labels and Guidances ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Labels and Guidances</h2>
   
   <ThemesShowcase
     themes=@typeof(ValidatableControlShell.StandardThemes)
@@ -103,10 +107,11 @@
       </ValidatableControlShell>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ━━━ Badges ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Requirement Badges</h2>
+  }
+
+  @if (partials.requirementBadges) {
+    @* ━━━ Badges ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Requirement Badges</h2>
   
   <ThemesShowcase
     themes=@typeof(ValidatableControlShell.StandardThemes)
@@ -265,10 +270,11 @@
   
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ━━━ Validation Errors Messages ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Validation Errors Messages</h2>
+  }
+
+  @if (partials.validationErrorsMessages) {
+    @* ━━━ Validation Errors Messages ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Validation Errors Messages</h2>
   
   @* ─── One Message ──────────────────────────────────────────────────────────────────────────────────────────────── *@
   <h3 class="Heading3">One Message</h3>
@@ -354,10 +360,11 @@
       </ValidatableControlShell>
     </ComponentSlot>
   </ThemesShowcase>
-  
-  
-  @* ━━━ Asynchronous Validations Statuses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Asynchronous Validations Statuses</h2>
+  }
+
+  @if (partials.asynchronousValidationsStatuses) {
+    @* ━━━ Asynchronous Validations Statuses ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Asynchronous Validations Statuses</h2>
   
   <h3 class="Heading3">Wide Containers</h3>
   
@@ -456,10 +463,11 @@
       </ValidatableControlShell>
     </ComponentSlot>
   </ThemesShowcase>
+  }
 
-  
-  @* ━━━ Loading Placeholder ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  <h2 class="Heading2">Loading Placeholder</h2>
+  @if (partials.loadingPlaceholder) {
+    @* ━━━ Loading Placeholder ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+    <h2 class="Heading2">Loading Placeholder</h2>
 
   @* ─── Labels Only ──────────────────────────────────────────────────────────────────────────────────────────────── *@
   <div class="ValidatableControlShellGallery-LoadingPlaceholderSection-LinearFlow">
@@ -548,5 +556,6 @@
       </ValidatableControlShellLoadingPlaceholder>
     }
   </div>
+  }
 
 </div>

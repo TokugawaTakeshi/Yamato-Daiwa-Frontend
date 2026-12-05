@@ -78,7 +78,7 @@ class Snackbar extends VueComponent {
   protected appearingTransitionDuration__milliseconds: number =
       secondsToMilliseconds(Snackbar.DISAPPEARING_TRANSITION_DEFAULT_DURATION__SECONDS);
 
-  protected transitionDuration__milliseconds(): number {
+  protected get transitionDuration__milliseconds(): number {
     return this.isDisplaying ?
         secondsToMilliseconds(Snackbar.APPEARING_TRANSITION_DEFAULT_DURATION__SECONDS) :
         secondsToMilliseconds(Snackbar.DISAPPEARING_TRANSITION_DEFAULT_DURATION__SECONDS);
