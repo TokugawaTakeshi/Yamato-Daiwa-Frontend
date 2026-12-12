@@ -10,21 +10,21 @@
 <HeadContent>
   <link 
     rel="stylesheet" 
-    href="@Assets["css/BadgeBlockGalleryPage.css"]" 
+    href="@Assets["css/BadgeGalleryPage.css"]" 
   />
 </HeadContent>
 
 <div class="YDF_Gallery">
 
-  <h1 class=@CSS_Class.Join("Heading1", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+  <h1 class=@CSS_Class.Join("Heading1", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
     Badge Component Demos
   </h1>
 
 
   @* ━━━ Minimal ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  @if (this.partials.minimal) {
+  @if (partials.minimal) {
     
-    <h2 class=@CSS_Class.Join("Heading2", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
       Minimal
     </h2>
 
@@ -51,9 +51,9 @@
 
   
   @* ━━━ Keys and Values ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  @if (this.partials.keysAndValues) {
+  @if (partials.keysAndValues) {
     
-    <h2 class=@CSS_Class.Join("Heading2", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
       Keys and Values
     </h2>
 
@@ -81,9 +81,9 @@
 
 
   @* ━━━ Long Labels ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  @if (this.partials.longLabels) {
+  @if (partials.longLabels) {
     
-    <h2 class=@CSS_Class.Join("Heading2", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
       Long Labels
     </h2>
 
@@ -99,9 +99,9 @@
 
 
   @* ━━━ Icons, Keys and Values ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  @if (this.partials.iconsAndKeysAndValues) {
+  @if (partials.iconsAndKeysAndValues) {
     
-    <h2 class=@CSS_Class.Join("Heading2", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
       Icons, Keys and Values
     </h2>
 
@@ -117,7 +117,7 @@
       <ComponentSlot>
         <Badge
           keyLabel="Date"
-          valueLabel=@this.stringifiedTodayDate
+          valueLabel=@stringifiedTodayDate
           theme=@context.themeValue
           geometricVariation=@context.geometricVariationValue
           decorativeVariation=@context.decorativeVariationValue
@@ -133,7 +133,7 @@
 
 
   @* ━━━ Icons and Values ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  @if (this.partials.iconsAndValues) {
+  @if (partials.iconsAndValues) {
     
     <h2 class="Heading2">Icons and Values</h2>
 
@@ -148,7 +148,7 @@
     >
       <ComponentSlot>
         <Badge
-          valueLabel=@this.stringifiedTodayDate
+          valueLabel=@stringifiedTodayDate
           theme=@context.themeValue
           geometricVariation=@context.geometricVariationValue
           decorativeVariation=@context.decorativeVariationValue
@@ -164,16 +164,16 @@
 
 
   @* ━━━ Geometric Modifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  @if (this.partials.pillShapeGeometricModifier || this.partials.singleLineGeometricModifier) {
+  @if (mustRenderGeometricModifiersSection) {
     
-    <h2 class=@CSS_Class.Join("Heading2", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
       Geometric Modifiers
     </h2>
 
-    @if (this.partials.pillShapeGeometricModifier) {
+    @if (partials.pillShapeGeometricModifier) {
       
       @* ┅┅┅ Pill Shape ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
-      <h3 class=@CSS_Class.Join("Heading3", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      <h3 class=@CSS_Class.Join("Heading3", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
         Pill Shape
       </h3>
 
@@ -189,7 +189,7 @@
         <ComponentSlot>
           <Badge
             keyLabel="Date"
-            valueLabel=@this.stringifiedTodayDate
+            valueLabel=@stringifiedTodayDate
             theme=@context.themeValue
             geometricVariation=@context.geometricVariationValue
             geometricModifiers=@([ Badge.GeometricModifiers.pillShape ])
@@ -206,10 +206,10 @@
 
 
     @* ┅┅┅ Single Line ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
-    @if (this.partials.singleLineGeometricModifier) {
+    @if (partials.singleLineGeometricModifier) {
 
       @* ┅┅┅ Pill Shape ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
-      <h3 class=@CSS_Class.Join("Heading3", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      <h3 class=@CSS_Class.Join("Heading3", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
         Single Line
       </h3>
 
@@ -228,17 +228,17 @@
 
 
   @* ━━━ Decorative Modifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  @if (this.partials.bordersDisguisingDecorativeModifier || this.partials.noBackgroundDecorativeModifier) {
+  @if (mustRenderDecorativeModifiersSection) {
   
-    <h2 class=@CSS_Class.Join("Heading2", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
       Decorative Modifiers
     </h2>
 
     
     @* ┅┅┅ Borders Disguising ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
-    @if (this.partials.bordersDisguisingDecorativeModifier) {
+    @if (partials.bordersDisguisingDecorativeModifier) {
       
-      <h3 class=@CSS_Class.Join("Heading3", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      <h3 class=@CSS_Class.Join("Heading3", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
         Borders Disguising
       </h3>
 
@@ -254,7 +254,7 @@
         <ComponentSlot>
           <Badge
             keyLabel="Date"
-            valueLabel=@this.stringifiedTodayDate
+            valueLabel=@stringifiedTodayDate
             theme=@context.themeValue
             geometricVariation=@context.geometricVariationValue
             decorativeVariation=@context.decorativeVariationValue
@@ -271,9 +271,9 @@
 
 
     @* ┅┅┅ No Background ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
-    @if (this.partials.noBackgroundDecorativeModifier) {
+    @if (partials.noBackgroundDecorativeModifier) {
       
-      <h3 class=@CSS_Class.Join("Heading3", this.mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      <h3 class=@CSS_Class.Join("Heading3", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
         No Background
       </h3>
 
@@ -289,7 +289,7 @@
         <ComponentSlot>
           <Badge
             keyLabel="Date"
-            valueLabel=@this.stringifiedTodayDate
+            valueLabel=@stringifiedTodayDate
             theme=@context.themeValue
             geometricVariation=@context.geometricVariationValue
             decorativeVariation=@context.decorativeVariationValue
@@ -308,7 +308,7 @@
 
 
   @* ━━━ Loading Placeholder ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
-  @if (this.partials.loadingPlaceholder) {
+  @if (partials.loadingPlaceholder) {
       
     <h2 class="Heading2">Loading Placeholder</h2>
 

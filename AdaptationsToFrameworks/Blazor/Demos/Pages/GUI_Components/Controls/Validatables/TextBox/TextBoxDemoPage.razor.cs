@@ -1,5 +1,4 @@
-﻿using Microsoft.JSInterop;
-using YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.ValidatableControl;
+﻿using YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.ValidatableControl;
 using YamatoDaiwa.Frontend.GUI_Components.Controls.Validation;
 
 
@@ -8,9 +7,6 @@ namespace Demos.Pages.GUI_Components.Controls.Validatables.TextBox;
 
 public partial class TextBoxDemoPage : Microsoft.AspNetCore.Components.ComponentBase
 {
-  
-  [Microsoft.AspNetCore.Components.Inject]
-  protected Microsoft.JSInterop.IJSRuntime JavaScriptRuntime { get; init; } = null!;
   
   private const string THEME_KEY_LABEL_PREFIX = "TextBox.StandardThemes.";
   private const string GEOMETRIC_VARIATION_KEY_LABEL_PREFIX = "TextBox.StandardGeometricVariations.";
@@ -31,12 +27,6 @@ public partial class TextBoxDemoPage : Microsoft.AspNetCore.Components.Component
     );
   }
 
-  protected override async Task OnInitializedAsync()
-  {
-    await base.OnInitializedAsync();
-    await JavaScriptRuntime.InvokeVoidAsync("setPageDependentStylesheet", "TextBoxGalleryPage");
-  }
-  
   internal class SampleValidation: InputtedValueValidation
   {
     internal SampleValidation(

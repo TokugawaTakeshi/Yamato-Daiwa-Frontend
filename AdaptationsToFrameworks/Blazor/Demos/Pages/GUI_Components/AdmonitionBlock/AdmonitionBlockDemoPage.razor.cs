@@ -4,16 +4,6 @@ namespace Demos.Pages.GUI_Components.AdmonitionBlock;
 public partial class AdmonitionBlockDemoPage : Microsoft.AspNetCore.Components.ComponentBase
 {
   
-  private const string THEME_KEY_LABEL_PREFIX = "AdmonitionBlock.StandardThemes.";
-  private const string GEOMETRIC_VARIATION_KEY_LABEL_PREFIX = "AdmonitionBlock.StandardGeometricVariations.";
-  private const string DECORATIVE_VARIATION_KEY_LABEL_PREFIX = "AdmonitionBlock.StandardDecorativeVariations.";
-
-  [Microsoft.AspNetCore.Components.Inject]
-  private Microsoft.AspNetCore.Components.NavigationManager navigationManager { get; set; } = null!;
-  
-  [Microsoft.AspNetCore.Components.SupplyParameterFromQuery(Name = "invisible_headings")]
-  private bool mustVisuallyHideAllHeadings { get; set; }
-
   private record Partials(
     bool minimal,
     bool titles,
@@ -27,6 +17,19 @@ public partial class AdmonitionBlockDemoPage : Microsoft.AspNetCore.Components.C
   
   private Partials partials = null!;
   
+  
+  private const string THEME_KEY_LABEL_PREFIX = "AdmonitionBlock.StandardThemes.";
+  private const string GEOMETRIC_VARIATION_KEY_LABEL_PREFIX = "AdmonitionBlock.StandardGeometricVariations.";
+  private const string DECORATIVE_VARIATION_KEY_LABEL_PREFIX = "AdmonitionBlock.StandardDecorativeVariations.";
+
+  
+  [Microsoft.AspNetCore.Components.Inject]
+  private Microsoft.AspNetCore.Components.NavigationManager navigationManager { get; set; } = null!;
+  
+  [Microsoft.AspNetCore.Components.SupplyParameterFromQuery(Name = "invisible_headings")]
+  private bool mustVisuallyHideAllHeadings { get; set; }
+  
+  
   protected override void OnInitialized()
   {
     
@@ -36,7 +39,6 @@ public partial class AdmonitionBlockDemoPage : Microsoft.AspNetCore.Components.C
     System.Collections.Specialized.NameValueCollection queryParameters = System.Web.HttpUtility.ParseQueryString(URI.Query);
 
     this.partials = 
-      
         new Partials(
           minimal: queryParameters.Get("minimal") == "true",
           titles: queryParameters.Get("titles") == "true",

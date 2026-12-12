@@ -1,7 +1,4 @@
-﻿using Microsoft.JSInterop;
-using YamatoDaiwa.Frontend.GUI_Components.Abstractions;
-using YamatoDaiwa.Frontend.Helpers;
-
+﻿using YamatoDaiwa.Frontend.Helpers;
 
 namespace YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain;
 
@@ -9,8 +6,7 @@ namespace YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain;
 [System.Diagnostics.CodeAnalysis.SuppressMessage("ReSharper", "MemberCanBePrivate.Global")]
 public partial class Button :
   Microsoft.AspNetCore.Components.ComponentBase,
-  YamatoDaiwa.Frontend.GUI_Components.Abstractions.IHTML_AttributesFallthrough,
-  YamatoDaiwa.Frontend.GUI_Components.Abstractions.IFlexibleExternalCSS_ClassesSpecifyingForRootElement
+  YamatoDaiwa.Frontend.GUI_Components.Abstractions.IHTML_AttributesFallthrough
 {
   
   public const string CSS_NAMESPACE = "Button--YDF";
@@ -265,25 +261,26 @@ public partial class Button :
   
   
   /* ━━━ Actions Handling ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  private readonly JavaScriptFunctionality javaScriptFunctionality = JavaScriptFunctionality.GetNotInitializedYetInstance();
+  
   [Microsoft.AspNetCore.Components.Inject]
-  protected Microsoft.JSInterop.IJSRuntime javaScriptRuntime { get; set; } = null!;
+  public required Microsoft.JSInterop.IJSRuntime JSRuntime
+  {
+    get;
+    set
+    {
+      field = value;
+      _ = javaScriptFunctionality.Load(JSRuntime);
+    }
+  }
   
   public async System.Threading.Tasks.Task focus()
   {
-    await this.javaScriptRuntime.InvokeVoidAsync("putFocusOnElement", this.rootElement);
+    await this.javaScriptFunctionality.PutFocusOnElement(this.rootElement);
   }
   
   
   /* ━━━ CSS Classes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string? rootElementModifierCSS_Class { get; set; } = null;
-
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string[]? rootElementModifierCSS_Classes { get; set; } = null;
-
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string? rootElementSpaceSeparatedModifierCSS_Classes { get; set; } = null;
-
   private string classAttributeValueForRootElement => YDF_ComponentsHelper.GenerateClassAttributeValueForRootElement(
     new YDF_ComponentsHelper.SettingsForGeneratingOfClassAttributeValueForRootElement
     {
@@ -309,9 +306,7 @@ public partial class Button :
         customOnes = Button.CustomDecorativeVariations
       },
       activeDecorativeModifiers = this.decorativeModifiers,
-      rootElementHTML_Attributes = this.rootElementHTML_Attributes,
-      externalSpaceSeparatedCSS_Classes =
-          ((IFlexibleExternalCSS_ClassesSpecifyingForRootElement)this).rootElementSpaceSeparatedExternalCSS_Classes
+      rootElementHTML_Attributes = this.rootElementHTML_Attributes
     }
   );
   

@@ -129,7 +129,6 @@ public partial class ClosingButton :
   protected string _decorativeVariation = nameof(ClosingButton.StandardDecorativeVariations.regular);
 
   [Microsoft.AspNetCore.Components.Parameter]
-  [Microsoft.AspNetCore.Components.EditorRequired]
   [
     System.Diagnostics.CodeAnalysis.SuppressMessage(
       category: "Microsoft.Performance",

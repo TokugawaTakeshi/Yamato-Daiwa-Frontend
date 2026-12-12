@@ -1,77 +1,120 @@
-include SingleImageViewer.class.pug
-
-
 mixin SingleImageViewer--YDF(properties, statesSimulations)
 
   -
 
     const {
 
+      /** @type { string | undefined } */
       imageURI,
+
+      /** @type {
+       *   ReadonlyArray<
+       *     Readonly<{
+       *       isMain: boolean;
+       *       URI: string;
+       *       minimalViewportsWidth__pixels?: number;
+       *       maximalViewportWidth__pixels?: number;
+       *     }>
+       *   > | undefined
+       * } */
       imagesSet,
+
+      /** @type { string } */
       imageAlternateText,
+
+      /**
+       * @type { boolean }
+       * @default { false }
+       * */
       fullScreenView,
+
+      /** @type { string | undefined } */
       aspectRatio,
+
+      /**
+       * @type { boolean }
+       * @default { false }
+       * */
       autoAspectRatioByYDA,
+
+      /** @type { string | undefined } */
       maximalWidth__anyValidCSS_Value,
+
+      /** @type { string | undefined } */
       maximalHeight__anyValidCSS_Value,
 
+      /**
+       * @type { string }
+       * @default SingleImageViewer__YDF.Themes.regular
+       * */
       theme,
-      areThemesExternal,
+
+      /**
+       * @type { boolean }
+       * @default SingleImageViewer__YDF.areThemesCSS_ClassesCommon
+       */
+      areThemesCSS_ClassesCommon,
+
+      /**
+       * @type { string }
+       * @default SingleImageViewer__YDF.GeometricVariations.regular
+       */
       geometricVariation,
+
+      /**
+       * @type { string }
+       * @default SingleImageViewer__YDF.GeometricVariations.regular
+       */
       decorativeVariation
 
-    } = YDF.processObjectTypeParameterOfPugMixin({
-      rawParameter: properties,
-      parameterNumber: 1,
-      parameterName: "properties",
-      parameterPropertiesSpecification: SingleImageViewer__YDF.propertiesSpecification,
-      mixinName: SingleImageViewer__YDF.CSS_NAMESPACE
-    });
+    } =
+
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: properties,
+          parameterNumber: 1,
+          parameterName: "properties",
+          parameterPropertiesSpecification: SingleImageViewer__YDF.propertiesSpecification,
+          mixinName: "SingleImageViewer--YDF"
+        });
 
     const {
-      fullScreenMode = false
-    } = YDF.processObjectTypeParameterOfPugMixin({
-      rawParameter: statesSimulations,
-      parameterNumber: 2,
-      parameterName: "statesSimulations",
-      parameterPropertiesSpecification: SingleImageViewer__YDF.statesSimulationsSpecification,
-      mixinName: SingleImageViewer__YDF.CSS_NAMESPACE
-    });
+
+      /**
+       * @type { boolean }
+       * @default { false }
+       * */
+      fullScreenMode
+
+    } =
+
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: statesSimulations,
+          parameterNumber: 2,
+          parameterName: "statesSimulations",
+          parameterPropertiesSpecification: SingleImageViewer__YDF.statesSimulationsSpecification,
+          mixinName: SingleImageViewer__YDF.CSS_NAMESPACE
+        });
 
 
-    let backgroundUnderlayStyles;
-
+    /** @type { Readonly<{ [CSS_Key: string]: string }> } */
     const individualStyles = {
       ...YDF.isString(aspectRatio) ? { "aspect-ratio": aspectRatio }  : null,
       ...YDF.isNonEmptyString(maximalWidth__anyValidCSS_Value) ? { "max-width": maximalWidth__anyValidCSS_Value } : null,
       ...YDF.isNonEmptyString(maximalHeight__anyValidCSS_Value) ? { "max-height": maximalHeight__anyValidCSS_Value } : null
     };
 
-    const rootElementModifierCSS_Classes = [
+    /** @type { Array<string> } */
+    const rootElementModifierCSS_Classes =
 
-      ...ComponentsAuxiliaries.addThemeCSS_ClassToArrayIfMust({
-        theme,
-        allThemes: SingleImageViewer__YDF.Themes,
-        CSS_Namespace: SingleImageViewer__YDF.CSS_NAMESPACE,
-        areThemesCSS_ClassesCommon
-      }),
+        SingleImageViewer__YDF.getActualRootElementModifierCSS_Classes({
+          theme,
+          areThemesCSS_ClassesCommon,
+          geometricVariation,
+          decorativeVariation
+        });
 
-      ...ComponentsAuxiliaries.addGeometricVariationCSS_ClassToArrayIfMust({
-        geometricVariation,
-        allGeometricVariations: SingleImageViewer__YDF.GeometricVariations,
-        CSS_Namespace: SingleImageViewer__YDF.CSS_NAMESPACE
-      }),
-
-      ...ComponentsAuxiliaries.addDecorativeVariationCSS_ClassToArrayIfMust({
-        decorativeVariation,
-        allDecorativeVariations: SingleImageViewer__YDF.DecorativeVariations,
-        CSS_Namespace: SingleImageViewer__YDF.CSS_NAMESPACE
-      })
-
-    ];
-
-    let mainImageURI /** @type { string } */;
+    /** @type { string } */
+    let mainImageURI;
 
 
   .SingleImageViewer--YDF&attributes(attributes)(

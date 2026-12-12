@@ -1,6 +1,9 @@
-import type { SnackbarLocalization } from "./SnackbarLocalization";
+import type Snackbar from "./Snackbar.base";
 
 
-export const SnackbarYDF_GUI_ComponentLocalization__English: SnackbarLocalization = {
+export const SnackbarLocalization__English: Snackbar.Localization = {
   dismissingButton: { accessibilityGuidance: "Hide this message" }
 };
+
+
+export default SnackbarLocalization__English;

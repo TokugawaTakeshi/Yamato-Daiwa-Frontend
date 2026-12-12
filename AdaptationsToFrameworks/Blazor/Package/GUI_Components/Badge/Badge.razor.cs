@@ -1,6 +1,4 @@
-using YamatoDaiwa.Frontend.GUI_Components.Abstractions;
 using YamatoDaiwa.Frontend.Helpers;
-
 
 namespace YamatoDaiwa.Frontend.GUI_Components.Badge;
 
@@ -8,8 +6,7 @@ namespace YamatoDaiwa.Frontend.GUI_Components.Badge;
 [System.Diagnostics.CodeAnalysis.SuppressMessage("ReSharper", "MemberCanBePrivate.Global")]
 public partial class Badge :
     Microsoft.AspNetCore.Components.ComponentBase,
-    YamatoDaiwa.Frontend.GUI_Components.Abstractions.IHTML_AttributesFallthrough,
-    YamatoDaiwa.Frontend.GUI_Components.Abstractions.IFlexibleExternalCSS_ClassesSpecifyingForRootElement
+    YamatoDaiwa.Frontend.GUI_Components.Abstractions.IHTML_AttributesFallthrough
 {
 
   public const string CSS_NAMESPACE = "Badge--YDF";
@@ -166,15 +163,6 @@ public partial class Badge :
 
 
   /* ━━━ CSS Classes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string? rootElementModifierCSS_Class { get; set; } = null;
-
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string[]? rootElementModifierCSS_Classes { get; set; } = null;
-
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string? rootElementSpaceSeparatedModifierCSS_Classes { get; set; } = null;
-
   private string classAttributeValueForRootElement => YDF_ComponentsHelper.GenerateClassAttributeValueForRootElement(
     new YDF_ComponentsHelper.SettingsForGeneratingOfClassAttributeValueForRootElement
     {
@@ -200,8 +188,6 @@ public partial class Badge :
         customOnes = Badge.CustomDecorativeVariations
       },
       activeDecorativeModifiers = this.decorativeModifiers,
-      externalSpaceSeparatedCSS_Classes =
-          ((IFlexibleExternalCSS_ClassesSpecifyingForRootElement)this).rootElementSpaceSeparatedExternalCSS_Classes,
       rootElementHTML_Attributes = this.rootElementHTML_Attributes
     }
   );

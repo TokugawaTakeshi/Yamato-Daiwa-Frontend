@@ -1,6 +1,5 @@
 ﻿using YamatoDaiwa.Frontend.Helpers;
 
-
 namespace YamatoDaiwa.Frontend.GUI_Components.AdmonitionBlock;
 
 

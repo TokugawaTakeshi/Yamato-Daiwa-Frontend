@@ -1,70 +1,83 @@
-include Snackbar.class.pug
-
-
 mixin Snackbar--YDF(properties, statesSimulations)
 
   -
 
     const {
+
+      /** @type { string | undefined } */
       textOrHTML,
+
+      /**
+       * @type { Snackbar.Positions }
+       * @default { Snackbar.Positions.topMiddle }
+       * */
       position,
+
+      /**
+       * @type { string }
+       * @default Snackbar__YDF.Themes.regular
+       * */
       theme,
+
+      /**
+       * @type { boolean }
+       * @default Snackbar__YDF.areThemesCSS_ClassesCommon
+       */
       areThemesCSS_ClassesCommon,
+
+      /**
+       * @type { string }
+       * @default Snackbar__YDF.GeometricVariations.regular
+       */
       geometricVariation,
+
+      /** @type { string } */
       decorativeVariation
-    } = YDF.processObjectTypeParameterOfPugMixin({
-      rawParameter: properties,
-      parameterNumber: 1,
-      parameterName: "properties",
-      parameterPropertiesSpecification: Snackbar__YDF.propertiesSpecification,
-      mixinName: Snackbar__YDF.CSS_NAMESPACE
-    });
+
+    } =
+
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: properties,
+          parameterNumber: 1,
+          parameterName: "properties",
+          parameterPropertiesSpecification: Snackbar__YDF.propertiesSpecification,
+          mixinName: "Snackbar--YDF"
+        });
 
     const {
+
+      /**
+       * @type { boolean }
+       * @default false
+       * */
       mounted,
+
+      /**
+       * @type { boolean }
+       * @default false
+       * */
       hidden
-    } = YDF.processObjectTypeParameterOfPugMixin({
-      rawParameter: statesSimulations,
-      parameterNumber: 2,
-      parameterName: "statesSimulations",
-      parameterPropertiesSpecification: Snackbar__YDF.statesSimulationsSpecification,
-      mixinName: Snackbar__YDF.CSS_NAMESPACE
-    });
 
-    const rootElementModifierCSS_Classes = [
+    } =
 
-      ...ComponentsAuxiliaries.addThemeCSS_ClassToArrayIfMust({
-        theme,
-        allThemes: Snackbar__YDF.Themes,
-        CSS_Namespace: Snackbar__YDF.CSS_NAMESPACE,
-        areThemesCSS_ClassesCommon
-      }),
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: statesSimulations,
+          parameterNumber: 2,
+          parameterName: "statesSimulations",
+          parameterPropertiesSpecification: Snackbar__YDF.statesSimulationsSpecification,
+          mixinName: "Snackbar--YDF"
+        });
 
-      ...ComponentsAuxiliaries.addGeometricVariationCSS_ClassToArrayIfMust({
-        geometricVariation,
-        allGeometricVariations: Snackbar__YDF.GeometricVariations,
-        CSS_Namespace: Snackbar__YDF.CSS_NAMESPACE
-      }),
+    const rootElementModifierCSS_Classes =
 
-      ...ComponentsAuxiliaries.addDecorativeVariationCSS_ClassToArrayIfMust({
-        decorativeVariation,
-        allDecorativeVariations: Snackbar__YDF.DecorativeVariations,
-        CSS_Namespace: Snackbar__YDF.CSS_NAMESPACE
-      }),
-
-      `${ Snackbar__YDF.CSS_NAMESPACE }__${ YDF.toUpperCamelCase(position) }Position`,
-
-      ...hidden ?
-          [
-            `${ Snackbar__YDF.CSS_NAMESPACE }-Transition__Appearing`,
-            `${ Snackbar__YDF.CSS_NAMESPACE }-Transition__HiddenState`
-          ] :
-          [
-            `${ Snackbar__YDF.CSS_NAMESPACE }-Transition__DisplayingState`,
-            `${ Snackbar__YDF.CSS_NAMESPACE }-Transition__Disappearing`
-          ]
-
-    ];
+        Snackbar__YDF.getActualRootElementModifierCSS_Classes({
+          position,
+          hidden,
+          theme,
+          areThemesCSS_ClassesCommon,
+          geometricVariation,
+          decorativeVariation
+        });
 
   //- [ Reference ] https://www.magentaa11y.com/checklist-web/toast-snackbar/
 

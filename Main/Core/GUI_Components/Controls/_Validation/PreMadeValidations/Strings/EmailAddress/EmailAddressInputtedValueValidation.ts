@@ -13,13 +13,15 @@ import MaximalCharactersCountInputtedValueValidationRule from
     "../../../PreMadeRules/Strings/MaximalCharactersCountInputtedValueValidationRule";
 
 import { isString } from "@yamato-daiwa/es-extensions";
+import emailAddressInputtedValueValidationLocalization__english from "./EmailAddressInputtedValueValidationLocalization.english";
 
 
 class EmailAddressInputtedValueValidation<EmptyValue extends EmailAddressInputtedValueValidation.SupportedEmptyValues = string>
     extends InputtedValueValidation<string, EmptyValue>
 {
 
-  public static localization: EmailAddressInputtedValueValidation.Localization;
+  public static localization: EmailAddressInputtedValueValidation.Localization =
+      emailAddressInputtedValueValidationLocalization__english;
 
   /* [ Approach ] Although YDF library can suggest the minimal and maximal characters count for the email address,
    *    in the applications with good architecture this value must be taken from the business rules and

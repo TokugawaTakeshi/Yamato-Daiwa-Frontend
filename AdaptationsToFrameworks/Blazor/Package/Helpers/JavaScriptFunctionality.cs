@@ -1,4 +1,5 @@
-﻿using YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.ValidatableControl;
+﻿using Microsoft.JSInterop;
+using YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.ValidatableControl;
 
 namespace YamatoDaiwa.Frontend.Helpers;
 
@@ -96,6 +97,20 @@ public class JavaScriptFunctionality : IAsyncDisposable
     return IS_SCRIPT_GLOBAL__FOR_DEBUGGING ?
         await this.javaScriptRuntime.InvokeAsync<bool>(identifier: "isElementConnected", [ elementReference ]) :
         await this.getYDF().InvokeAsync<bool>(identifier: "isElementConnected", [ elementReference ]);
+  }
+  
+  public async System.Threading.Tasks.Task PutFocusOnElement(
+    Microsoft.AspNetCore.Components.ElementReference elementReference  
+  )
+  {
+    if (IS_SCRIPT_GLOBAL__FOR_DEBUGGING)
+    {
+      await this.javaScriptRuntime.InvokeVoidAsync(identifier: "putFocusOnElement", [ elementReference ]);      
+    }
+    else
+    {
+      await this.getYDF().InvokeVoidAsync(identifier: "putFocusOnElement", [ elementReference ]);
+    }
   }
   
   

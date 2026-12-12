@@ -1,5 +1,6 @@
 import type { YDF_Component } from "../_Auxiliaries/YDF_Component";
 import YDF_ComponentsCoordinator from "../_Auxiliaries/YDF_ComponentsCoordinator";
+import { SnackbarLocalization__English } from "./SnackbarLocalization.english";
 
 
 export abstract class Snackbar {
@@ -64,6 +65,54 @@ export abstract class Snackbar {
     return YDF_ComponentsCoordinator.defineDecorativeVariations(Snackbar, definitions);
   }
 
+
+  /* ━━━ CSS Classes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  protected static getActualRootElementModifierCSS_Classes(
+    {
+      position,
+      hidden,
+      ...relatedState
+    }:
+        Readonly<{
+          position: Snackbar.Positions;
+          hidden: boolean;
+          theme: string;
+          areThemesCSS_ClassesCommon: boolean;
+          geometricVariation: string;
+          decorativeVariation: string;
+        }>
+  ): Array<string> {
+
+    return [
+
+      {
+        [Snackbar.Positions.topLeft]: "Snackbar--YDF__TopLeftPosition",
+        [Snackbar.Positions.topMiddle]: "Snackbar--YDF__TopMiddlePosition",
+        [Snackbar.Positions.topRight]: "Snackbar--YDF__TopRightPosition",
+        [Snackbar.Positions.bottomLeft]: "Snackbar--YDF__BottomLeftPosition",
+        [Snackbar.Positions.bottomMiddle]: "Snackbar--YDF__BottomMiddlePosition",
+        [Snackbar.Positions.bottomRight]: "Snackbar--YDF__BottomRightPosition"
+      }[position],
+
+      ...hidden ?
+          [
+            "Snackbar--YDF-Transition__Appearing",
+            "Snackbar--YDF-Transition__HiddenState"
+          ] :
+          [
+            "Snackbar--YDF-Transition__DisplayingState",
+            "Snackbar--YDF-Transition__Disappearing"
+          ],
+
+      ...YDF_ComponentsCoordinator.getActualRootElementModifierCSS_Classes(Snackbar, relatedState)
+
+    ];
+  }
+
+
+  /* ━━━ Localization ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  public static localization: Snackbar.Localization = SnackbarLocalization__English;
+
 }
 
 
@@ -90,6 +139,14 @@ export namespace Snackbar {
     bottomMiddle = "BOTTOM_MIDDLE",
     bottomRight = "BOTTOM_RIGHT"
   }
+
+  export type Localization =
+
+    Readonly<{
+      dismissingButton: Readonly<{
+        accessibilityGuidance: string;
+      }>;
+    }>;
 
 }
 

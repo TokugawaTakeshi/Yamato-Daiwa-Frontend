@@ -132,7 +132,6 @@ public partial class HamburgerMenuButton :
   protected string _decorativeVariation = nameof(HamburgerMenuButton.StandardDecorativeVariations.regular);
 
   [Microsoft.AspNetCore.Components.Parameter]
-  [Microsoft.AspNetCore.Components.EditorRequired]
   [
     System.Diagnostics.CodeAnalysis.SuppressMessage(
       category: "Microsoft.Performance",

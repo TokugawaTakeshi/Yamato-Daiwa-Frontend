@@ -7,10 +7,6 @@ namespace Demos.Pages.GUI_Components.Controls.Buttons.Plain;
 public partial class ButtonDemoPage : Microsoft.AspNetCore.Components.ComponentBase
 {
   
-  private const string THEME_KEY_LABEL_PREFIX = "Button.StandardThemes.";
-  private const string GEOMETRIC_VARIATION_KEY_LABEL_PREFIX = "Button.StandardGeometricVariations.";
-  private const string DECORATIVE_VARIATION_KEY_LABEL_PREFIX = "Button.StandardDecorativeVariations.";
-
   private record Partials(
     bool minimal,
     bool longLabels,
@@ -34,63 +30,76 @@ public partial class ButtonDemoPage : Microsoft.AspNetCore.Components.ComponentB
     bool loadingPlaceholder
   );
 
+  private Partials partials = null!;
+  
+  
+  private const string THEME_KEY_LABEL_PREFIX = "Button.StandardThemes.";
+  private const string GEOMETRIC_VARIATION_KEY_LABEL_PREFIX = "Button.StandardGeometricVariations.";
+  private const string DECORATIVE_VARIATION_KEY_LABEL_PREFIX = "Button.StandardDecorativeVariations.";
+
+  
+  private bool mustRenderGeometricModifiersSection;
+  private bool mustRenderDecorativeModifiersSection;
+  
+  
   [Microsoft.AspNetCore.Components.Inject]
   private Microsoft.AspNetCore.Components.NavigationManager navigationManager { get; set; } = null!;
-
-  private Partials partials = null!;
-
+  
+  [Microsoft.AspNetCore.Components.SupplyParameterFromQuery(Name = "invisible_headings")]
+  private bool mustVisuallyHideAllHeadings { get; set; }
+  
+  
   private const string textOverflowSafetyTest = "OVERFLOW_TEST-ghghghghghghghghghghghghghghghghghghghghghghghghghghgh";
 
   protected override void OnInitialized()
   {
+    
     base.OnInitialized();
 
     Uri URI = this.navigationManager.ToAbsoluteUri(this.navigationManager.Uri);
     System.Collections.Specialized.NameValueCollection queryParameters = System.Web.HttpUtility.ParseQueryString(URI.Query);
-    bool hasPartialQueryParameter =
-        queryParameters.Get("minimal") is not null ||
-        queryParameters.Get("long_labels") is not null ||
-        queryParameters.Get("prepended_svg_icons") is not null ||
-        queryParameters.Get("appended_svg_icons") is not null ||
-        queryParameters.Get("lone_svg_icons") is not null ||
-        queryParameters.Get("custom_icons") is not null ||
-        queryParameters.Get("pill_shape_geometric_modifier") is not null ||
-        queryParameters.Get("square_shape_geometric_modifier") is not null ||
-        queryParameters.Get("square_shape_unless_overflowed_geometric_modifier") is not null ||
-        queryParameters.Get("single_line_geometric_modifier") is not null ||
-        queryParameters.Get("no_left_border_and_roundings_geometric_modifier") is not null ||
-        queryParameters.Get("no_right_border_and_roundings_geometric_modifier") is not null ||
-        queryParameters.Get("no_top_border_and_roundings_geometric_modifier") is not null ||
-        queryParameters.Get("no_bottom_border_and_roundings_geometric_modifier") is not null ||
-        queryParameters.Get("no_roundings_geometric_modifier") is not null ||
-        queryParameters.Get("horizontally_shrinkable_geometric_modifier") is not null ||
-        queryParameters.Get("borders_disguising_decorative_modifier") is not null ||
-        queryParameters.Get("no_background_decorative_modifier") is not null ||
-        queryParameters.Get("no_background_in_default_state_decorative_modifier") is not null ||
-        queryParameters.Get("loading_placeholder") is not null;
 
-    this.partials = new Partials(
-      minimal: !hasPartialQueryParameter || queryParameters.Get("minimal") == "true",
-      longLabels: !hasPartialQueryParameter || queryParameters.Get("long_labels") == "true",
-      prependedSVG_Icons: !hasPartialQueryParameter || queryParameters.Get("prepended_svg_icons") == "true",
-      appendedSVG_Icons: !hasPartialQueryParameter || queryParameters.Get("appended_svg_icons") == "true",
-      loneSVG_Icons: !hasPartialQueryParameter || queryParameters.Get("lone_svg_icons") == "true",
-      customIcons: !hasPartialQueryParameter || queryParameters.Get("custom_icons") == "true",
-      pillShapeGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("pill_shape_geometric_modifier") == "true",
-      squareShapeGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("square_shape_geometric_modifier") == "true",
-      squareShapeUnlessOverflowedGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("square_shape_unless_overflowed_geometric_modifier") == "true",
-      singleLineGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("single_line_geometric_modifier") == "true",
-      noLeftBorderAndRoundingsGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("no_left_border_and_roundings_geometric_modifier") == "true",
-      noRightBorderAndRoundingsGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("no_right_border_and_roundings_geometric_modifier") == "true",
-      noTopBorderAndRoundingsGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("no_top_border_and_roundings_geometric_modifier") == "true",
-      noBottomBorderAndRoundingsGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("no_bottom_border_and_roundings_geometric_modifier") == "true",
-      noRoundingsGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("no_roundings_geometric_modifier") == "true",
-      horizontallyShrinkableGeometricModifier: !hasPartialQueryParameter || queryParameters.Get("horizontally_shrinkable_geometric_modifier") == "true",
-      bordersDisguisingDecorativeModifier: !hasPartialQueryParameter || queryParameters.Get("borders_disguising_decorative_modifier") == "true",
-      noBackgroundDecorativeModifier: !hasPartialQueryParameter || queryParameters.Get("no_background_decorative_modifier") == "true",
-      noBackgroundInDefaultStateDecorativeModifier: !hasPartialQueryParameter || queryParameters.Get("no_background_in_default_state_decorative_modifier") == "true",
-      loadingPlaceholder: !hasPartialQueryParameter || queryParameters.Get("loading_placeholder") == "true"
-    );
+    this.partials = 
+        new Partials(
+          minimal: queryParameters.Get("minimal") == "true",
+          longLabels: queryParameters.Get("long_labels") == "true",
+          prependedSVG_Icons: queryParameters.Get("prepended_svg_icons") == "true",
+          appendedSVG_Icons: queryParameters.Get("appended_svg_icons") == "true",
+          loneSVG_Icons: queryParameters.Get("lone_svg_icons") == "true",
+          customIcons: queryParameters.Get("custom_icons") == "true",
+          pillShapeGeometricModifier: queryParameters.Get("pill_shape_geometric_modifier") == "true",
+          squareShapeGeometricModifier: queryParameters.Get("square_shape_geometric_modifier") == "true",
+          squareShapeUnlessOverflowedGeometricModifier: queryParameters.Get("square_shape_unless_overflowed_geometric_modifier") == "true",
+          singleLineGeometricModifier: queryParameters.Get("single_line_geometric_modifier") == "true",
+          noLeftBorderAndRoundingsGeometricModifier: queryParameters.Get("no_left_border_and_roundings_geometric_modifier") == "true",
+          noRightBorderAndRoundingsGeometricModifier: queryParameters.Get("no_right_border_and_roundings_geometric_modifier") == "true",
+          noTopBorderAndRoundingsGeometricModifier: queryParameters.Get("no_top_border_and_roundings_geometric_modifier") == "true",
+          noBottomBorderAndRoundingsGeometricModifier: queryParameters.Get("no_bottom_border_and_roundings_geometric_modifier") == "true",
+          noRoundingsGeometricModifier: queryParameters.Get("no_roundings_geometric_modifier") == "true",
+          horizontallyShrinkableGeometricModifier: queryParameters.Get("horizontally_shrinkable_geometric_modifier") == "true",
+          bordersDisguisingDecorativeModifier: queryParameters.Get("borders_disguising_decorative_modifier") == "true",
+          noBackgroundDecorativeModifier: queryParameters.Get("no_background_decorative_modifier") == "true",
+          noBackgroundInDefaultStateDecorativeModifier: queryParameters.Get("no_background_in_default_state_decorative_modifier") == "true",
+          loadingPlaceholder: queryParameters.Get("loading_placeholder") == "true"
+        );
+    
+    this.mustRenderGeometricModifiersSection =
+        this.partials.pillShapeGeometricModifier ||
+        this.partials.squareShapeGeometricModifier ||
+        this.partials.squareShapeUnlessOverflowedGeometricModifier ||
+        this.partials.singleLineGeometricModifier ||
+        this.partials.noLeftBorderAndRoundingsGeometricModifier ||
+        this.partials.noRightBorderAndRoundingsGeometricModifier ||
+        this.partials.noTopBorderAndRoundingsGeometricModifier ||
+        this.partials.noBottomBorderAndRoundingsGeometricModifier ||
+        this.partials.noRoundingsGeometricModifier ||
+        this.partials.horizontallyShrinkableGeometricModifier;
+    
+    this.mustRenderDecorativeModifiersSection = 
+        this.partials.bordersDisguisingDecorativeModifier ||
+        this.partials.noBackgroundDecorativeModifier ||
+        this.partials.noBackgroundInDefaultStateDecorativeModifier;
+    
   }
 
   private readonly Func<ThemesShowcase.ComponentSlotData, bool> mustSkipDecorativeVariation = 
@@ -103,5 +112,5 @@ public partial class ButtonDemoPage : Microsoft.AspNetCore.Components.ComponentB
           slotData.decorativeVariationValue.ToString() != nameof(Button.StandardDecorativeVariations.linkLike) &&
             slotData.geometricVariationValue.ToString() == nameof(Button.StandardGeometricVariations.linkLike)
         );
-
+  
 }

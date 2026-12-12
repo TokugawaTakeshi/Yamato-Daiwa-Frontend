@@ -1,20 +1,38 @@
-include QuestionAndAnswerBox.class.pug
-
-
 mixin QuestionAndAnswerBox--YDF(properties)
 
   -
 
     const {
+
+      /** @type { QuestionAndAnswerBox.Types } */
       type,
+
+      /** @type { string } */
       question
-    } = properties;
 
-    const BASIC_ID = QuestionAndAnswerBox__YDF.generateComponentID();
-    const QUESTION_TITLE_HTML_ID = `${ BASIC_ID }-QUESTION_TITLE`;
-    const ANSWER_TITLE_HTML_ID = `${ BASIC_ID }-ANSWER_TITLE`;
+    } =
 
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: properties,
+          parameterNumber: 1,
+          parameterName: "properties",
+          parameterPropertiesSpecification: QuestionAndAnswerBox__YDF.propertiesSpecification,
+          mixinName: "QuestionAndAnswerBox--YDF"
+        });
+
+    /** @type { string } */
+    const INSTANCE_ID = QuestionAndAnswerBox__YDF.generateComponentID();
+
+    /** @type { string } */
+    const QUESTION_TITLE_HTML_ID = `${ INSTANCE_ID }-QUESTION_TITLE`;
+
+    /** @type { string } */
+    const ANSWER_TITLE_HTML_ID = `${ INSTANCE_ID }-ANSWER_TITLE`;
+
+    /** @type { string } */
     let questionTitle;
+
+    /** @type { string } */
     let modifierCSS_Class;
 
     switch (type) {

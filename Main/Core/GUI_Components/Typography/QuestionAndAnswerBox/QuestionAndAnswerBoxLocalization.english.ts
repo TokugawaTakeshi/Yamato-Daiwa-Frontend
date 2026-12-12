@@ -1,7 +1,7 @@
-import type { QuestionAndAnswerBoxLocalization } from "./QuestionAndAnswerBoxLocalization";
+import type QuestionAndAnswerBox from "./QuestionAndAnswerBox.base";
 
 
-const QuestionAndAnswerBoxYDF_GUI_ComponentLocalization__English: QuestionAndAnswerBoxLocalization = {
+export const QuestionAndAnswerBoxLocalization__English: QuestionAndAnswerBox.Localization = {
   question: "Question",
   objection: "Objection",
   criticism: "Criticism",
@@ -9,4 +9,4 @@ const QuestionAndAnswerBoxYDF_GUI_ComponentLocalization__English: QuestionAndAns
 };
 
 
-export default QuestionAndAnswerBoxYDF_GUI_ComponentLocalization__English;
+export default QuestionAndAnswerBoxLocalization__English;

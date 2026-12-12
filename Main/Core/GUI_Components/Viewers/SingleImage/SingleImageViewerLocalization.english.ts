@@ -1,7 +1,7 @@
-import type { SingleImageViewerLocalization } from "./SingleImageViewerLocalization";
+import type SingleImageViewer from "./SingleImageViewer.base";
 
 
-const SingleImageViewerYDF_GUI_ComponentLocalization__English: SingleImageViewerLocalization = {
+export const SingleImageViewerLocalization__English: SingleImageViewer.Localization = {
   buttons: {
     fullScreenViewActivating: { label: "Full screen view" },
     fullScreenViewDeactivating: { label: "Close" },
@@ -14,4 +14,4 @@ const SingleImageViewerYDF_GUI_ComponentLocalization__English: SingleImageViewer
 };
 
 
-export default SingleImageViewerYDF_GUI_ComponentLocalization__English;
+export default SingleImageViewerLocalization__English;

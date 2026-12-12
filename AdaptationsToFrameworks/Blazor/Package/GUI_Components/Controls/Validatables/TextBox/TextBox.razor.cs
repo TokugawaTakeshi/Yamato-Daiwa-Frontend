@@ -1,7 +1,5 @@
 ﻿using System.Text.RegularExpressions;
-using Microsoft.JSInterop;
 using YamatoDaiwa.CSharpExtensions;
-using YamatoDaiwa.Frontend.GUI_Components.Abstractions;
 using YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.ValidatableControl;
 using YamatoDaiwa.Frontend.Helpers;
 
@@ -11,8 +9,7 @@ namespace YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.TextBox;
 public partial class TextBox : 
     YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.InputtableControl, 
     IValidatableControl,
-    YamatoDaiwa.Frontend.GUI_Components.Abstractions.IHTML_AttributesFallthrough,
-    YamatoDaiwa.Frontend.GUI_Components.Abstractions.IFlexibleExternalCSS_ClassesSpecifyingForRootElement
+    YamatoDaiwa.Frontend.GUI_Components.Abstractions.IHTML_AttributesFallthrough
 {
 
   public const string CSS_NAMESPACE = "TextBox--YDF";
@@ -83,8 +80,18 @@ public partial class TextBox :
   /* ─── Requirements ─────────────────────────────────────────────────────────────────────────────────────────────── */
   protected ValidatableControlShell.ValidatableControlShell validatableControlShell = null!;
   
+  private readonly JavaScriptFunctionality javaScriptFunctionality = JavaScriptFunctionality.GetNotInitializedYetInstance();
+  
   [Microsoft.AspNetCore.Components.Inject]
-  protected Microsoft.JSInterop.IJSRuntime JSRuntime { get; set; } = null!;
+  public required Microsoft.JSInterop.IJSRuntime JSRuntime
+  {
+    get;
+    set
+    {
+      field = value;
+      _ = javaScriptFunctionality.Load(JSRuntime);
+    }
+  }
 
   
   /* ─── Interface implementation ─────────────────────────────────────────────────────────────────────────────────── */
@@ -96,14 +103,12 @@ public partial class TextBox :
   
   public ValueTask<IValidatableControl.RootElementOffsetCoordinates> GetRootElementOffsetCoordinates()
   {
-    return this.JSRuntime.InvokeAsync<IValidatableControl.RootElementOffsetCoordinates>(
-          "getDOM_ElementOffsetCoordinates", this.validatableControlShell
-        );
+    return this.validatableControlShell.getRootElementOffsetCoordinates();
   }
   
   public IValidatableControl Focus()
   {
-    _ = this.JSRuntime.InvokeVoidAsync("putFocusOnElement", this.nativeInputAcceptingElement);
+    _ = this.javaScriptFunctionality.PutFocusOnElement(this.nativeInputAcceptingElement);
     return this;
   }
 
@@ -399,15 +404,6 @@ public partial class TextBox :
   
   
   /* ━━━ CSS Classes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string? rootElementModifierCSS_Class { get; set; } = null;
-
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string[]? rootElementModifierCSS_Classes { get; set; } = null;
-
-  [Microsoft.AspNetCore.Components.Parameter]
-  public string? rootElementSpaceSeparatedModifierCSS_Classes { get; set; } = null;
-  
   private string classAttributeValueForRootElement => YDF_ComponentsHelper.GenerateClassAttributeValueForRootElement(
     new YDF_ComponentsHelper.SettingsForGeneratingOfClassAttributeValueForRootElement
     {
@@ -435,9 +431,7 @@ public partial class TextBox :
           AddElementToEndIf("TextBox--YDF__Multiline", this.multiline).
           AddElementToEndIf("TextBox--YDF__DisabledState", this.disabled).
           AddElementToEndIf("TextBox--YDF__ReadonlyState", this.@readonly),
-      rootElementHTML_Attributes = this.rootElementHTML_Attributes,
-      externalSpaceSeparatedCSS_Classes =
-          ((IFlexibleExternalCSS_ClassesSpecifyingForRootElement)this).rootElementSpaceSeparatedExternalCSS_Classes
+      rootElementHTML_Attributes = this.rootElementHTML_Attributes
     }
   );
   

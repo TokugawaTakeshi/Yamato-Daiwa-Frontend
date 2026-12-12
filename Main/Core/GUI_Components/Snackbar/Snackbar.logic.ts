@@ -1,6 +1,6 @@
 import componentHTML_Workpiece from "./Snackbar.template.pug";
 
-import SnackbarBase from "./SnackbarMetadata.base";
+import SnackbarBase from "./Snackbar.base";
 
 import {
   PromisesQueue,

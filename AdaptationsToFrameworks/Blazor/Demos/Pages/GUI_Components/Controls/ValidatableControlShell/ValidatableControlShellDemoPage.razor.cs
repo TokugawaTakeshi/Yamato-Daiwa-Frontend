@@ -7,13 +7,6 @@ namespace Demos.Pages.GUI_Components.Controls.ValidatableControlShell;
 public partial class ValidatableControlShellDemoPage : Microsoft.AspNetCore.Components.ComponentBase
 {
   
-  [Microsoft.AspNetCore.Components.Inject]
-  protected Microsoft.JSInterop.IJSRuntime JavaScriptRuntime { get; init; } = null!;
-  
-  private const string THEME_KEY_LABEL_PREFIX = "ValidatableControlShell__YDF.Themes.";
-  private const string GEOMETRIC_VARIATION_KEY_LABEL_PREFIX = "ValidatableControlShell__YDF.GeometricVariations.";
-  private const string DECORATIVE_VARIATION_KEY_LABEL_PREFIX = "ValidatableControlShell__YDF.DecorativeVariations.";
-
   private record Partials(
     bool minimal,
     bool labels,
@@ -25,10 +18,20 @@ public partial class ValidatableControlShellDemoPage : Microsoft.AspNetCore.Comp
     bool loadingPlaceholder
   );
 
+  private Partials partials = null!;
+  
+  
+  private const string THEME_KEY_LABEL_PREFIX = "ValidatableControlShell__YDF.Themes.";
+  private const string GEOMETRIC_VARIATION_KEY_LABEL_PREFIX = "ValidatableControlShell__YDF.GeometricVariations.";
+  private const string DECORATIVE_VARIATION_KEY_LABEL_PREFIX = "ValidatableControlShell__YDF.DecorativeVariations.";
+  
+  
   [Microsoft.AspNetCore.Components.Inject]
   private Microsoft.AspNetCore.Components.NavigationManager navigationManager { get; set; } = null!;
 
-  private Partials partials = null!;
+  [Microsoft.AspNetCore.Components.SupplyParameterFromQuery(Name = "invisible_headings")]
+  private bool mustVisuallyHideAllHeadings { get; set; }
+  
 
   private static readonly YamatoDaiwa.Frontend.GUI_Components.Controls.Validation.InputtedValueValidation.AsynchronousChecks.Status
     asynchronousChecksCheckStatus = new YamatoDaiwa.Frontend.GUI_Components.Controls.Validation.InputtedValueValidation.AsynchronousChecks.Status(
@@ -87,39 +90,28 @@ public partial class ValidatableControlShellDemoPage : Microsoft.AspNetCore.Comp
         }
       }
     );
+  
 
   protected override void OnInitialized()
   {
+    
     base.OnInitialized();
 
     Uri URI = this.navigationManager.ToAbsoluteUri(this.navigationManager.Uri);
     System.Collections.Specialized.NameValueCollection queryParameters = System.Web.HttpUtility.ParseQueryString(URI.Query);
-    bool hasPartialQueryParameter =
-        queryParameters.Get("minimal") is not null ||
-        queryParameters.Get("labels") is not null ||
-        queryParameters.Get("guidances") is not null ||
-        queryParameters.Get("labels_and_guidances") is not null ||
-        queryParameters.Get("requirement_badges") is not null ||
-        queryParameters.Get("validation_errors_messages") is not null ||
-        queryParameters.Get("asynchronous_validations_statuses") is not null ||
-        queryParameters.Get("loading_placeholder") is not null;
-
-    this.partials = new Partials(
-      minimal: !hasPartialQueryParameter || queryParameters.Get("minimal") == "true",
-      labels: !hasPartialQueryParameter || queryParameters.Get("labels") == "true",
-      guidances: !hasPartialQueryParameter || queryParameters.Get("guidances") == "true",
-      labelsAndGuidances: !hasPartialQueryParameter || queryParameters.Get("labels_and_guidances") == "true",
-      requirementBadges: !hasPartialQueryParameter || queryParameters.Get("requirement_badges") == "true",
-      validationErrorsMessages: !hasPartialQueryParameter || queryParameters.Get("validation_errors_messages") == "true",
-      asynchronousValidationsStatuses: !hasPartialQueryParameter || queryParameters.Get("asynchronous_validations_statuses") == "true",
-      loadingPlaceholder: !hasPartialQueryParameter || queryParameters.Get("loading_placeholder") == "true"
-    );
-  }
-
-  protected override async Task OnInitializedAsync()
-  {
-    await base.OnInitializedAsync();
-    await JavaScriptRuntime.InvokeVoidAsync("setPageDependentStylesheet", "ValidatableControlShellGalleryPage");
+    
+    this.partials =
+        new Partials(
+          minimal: queryParameters.Get("minimal") == "true",
+          labels: queryParameters.Get("labels") == "true",
+          guidances: queryParameters.Get("guidances") == "true",
+          labelsAndGuidances: queryParameters.Get("labels_and_guidances") == "true",
+          requirementBadges: queryParameters.Get("requirement_badges") == "true",
+          validationErrorsMessages: queryParameters.Get("validation_errors_messages") == "true",
+          asynchronousValidationsStatuses: queryParameters.Get("asynchronous_validations_statuses") == "true",
+          loadingPlaceholder: queryParameters.Get("loading_placeholder") == "true"
+        );
+    
   }
 
 }
