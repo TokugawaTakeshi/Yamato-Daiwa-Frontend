@@ -8,12 +8,11 @@
 <div 
   class=@classAttributeValueForRootElement
   @attributes=@rootElementHTML_Attributes?.DeleteOnePairFromSwallowCopy("class").UpdatedDictionary
-  @ref=@rootElement
 >
 
   <DynamicTag 
+    standardName=@headerTag
     class="Accordion--YDF-Header"
-    name=headerTag
   >
 
     <Button
@@ -43,8 +42,9 @@
     id=@PANEL_HTML_ID
     hidden=@(!isExpanded)
     aria-labelledby=@BUTTON_HTML_ID
-    style="display: @(initiallyExpanded ? "initial" : "none");">
+    style="display: @(initiallyExpanded ? "initial" : "none");"
     role=@(new Regex("^h[1-6]$").IsMatch(headerTag ?? "div") ? null : "region")
+    @ref=@panelElement
   >
     @if (isExpanded)
     {

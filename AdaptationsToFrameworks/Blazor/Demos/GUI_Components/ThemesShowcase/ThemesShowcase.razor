@@ -17,12 +17,8 @@
           <dd class="ThemesShowcase--YDF-ValueSection">
             
             <DynamicTag
-              name=@this.decorativeVariationsWrapperTag
-              attributes=@(
-                new Dictionary<string, object> {
-                  { "class", this.innermostChildListClassAttributeValue }
-                }
-              )
+              standardName=@decorativeVariationsWrapperTag
+              class=@innermostChildListClassAttributeValue
             >
 
               @foreach (string decorativeVariationKey in Enum.GetNames(decorativeVariations))
