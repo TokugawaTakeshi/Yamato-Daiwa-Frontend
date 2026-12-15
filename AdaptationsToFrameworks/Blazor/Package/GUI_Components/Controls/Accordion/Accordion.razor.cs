@@ -17,7 +17,7 @@ public partial class Accordion :
   public required string title { get; set; }
   
   [Microsoft.AspNetCore.Components.Parameter]
-  public string? headerTag { get; set; }
+  public string? headerTag { get; set; } = "div";
   
   [Microsoft.AspNetCore.Components.Parameter]
   public bool mustUseHeadingTagDecidedByHeadingLevelsCoordinatorForHeader { get; set; } = false;
@@ -63,7 +63,7 @@ public partial class Accordion :
     }
   }
   
-  protected Microsoft.AspNetCore.Components.ElementReference rootElement;
+  protected Microsoft.AspNetCore.Components.ElementReference panelElement;
   protected bool isExpanded = false;
   
   
@@ -79,7 +79,7 @@ public partial class Accordion :
       await this.javaScriptFunctionality.CollapsingAnimation.Animate(
         new JavaScriptFunctionality._CollapsingAnimation.CompoundParameter
         {
-          targetElement = this.rootElement,
+          targetElement = this.panelElement,
           duration__seconds = 0.5f
         }
       );
@@ -98,7 +98,7 @@ public partial class Accordion :
     await this.javaScriptFunctionality.ExpandingAnimation.Animate(
         new JavaScriptFunctionality._ExpandingAnimation.CompoundParameter
           {
-            targetElement = this.rootElement,
+            targetElement = this.panelElement,
             duration__seconds = 0.25f
           }
         );
