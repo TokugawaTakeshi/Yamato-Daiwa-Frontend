@@ -109,7 +109,7 @@ applyTextGeometryWithoutExtraSpaceCausedByLineHeight--YDF(compoundParameter, res
 
       // === [ Branch A4 ] Font size and line spacing of different units
       extraSpaceCausedByLineHeightAtTopOrBottom = buildCalcExpression--YDF(
-        "${ fontSize } * (${ lineSpacing } / 2)" , { fontSize: fontSize, lineSpacing: lineSpacing }
+        "${ lineSpacing } / 2" , { fontSize: fontSize, lineSpacing: lineSpacing }
       )
 
   else
@@ -177,61 +177,19 @@ applyTextGeometryWithoutExtraSpaceCausedByLineHeight--YDF(compoundParameter, res
 
       upwardShifting = nullOrZeroToZeroPx--YDF(paddingsWhichMustBeDecreasedInsteadOfAddingOfNegativeMargins.upwardShifting)
 
-      topPadding1 = buildCalcExpression--YDF(
-        "${ topPadding } - ${ upwardShifting } - ${ extraSpaceCausedByLineHeightAtTopOrBottom }",
-        {
-          topPadding: nullOrZeroToZeroPx--YDF(topPadding),
-          upwardShifting: upwardShifting,
-          extraSpaceCausedByLineHeightAtTopOrBottom: extraSpaceCausedByLineHeightAtTopOrBottom
-        }
-      )
+      padding-top: \
+          buildCalcExpressionTermwise--YDF(\
+            topPadding\
+            ("+" upwardShifting)\
+            ("-" extraSpaceCausedByLineHeightAtTopOrBottom)
+          )
 
-      bottomPadding1 = buildCalcExpression--YDF(
-        "${ bottomPadding } + ${ upwardShifting } - ${ extraSpaceCausedByLineHeightAtTopOrBottom }",
-        {
-          bottomPadding: nullOrZeroToZeroPx--YDF(bottomPadding),
-          upwardShifting: upwardShifting,
-          extraSpaceCausedByLineHeightAtTopOrBottom: extraSpaceCausedByLineHeightAtTopOrBottom
-        }
-      )
-
-
-      //log--YDF("======================")
-      //log--YDF(topPadding1)
-      //log--YDF(bottomPadding1)
-      //p("-----------------------------")
-      //log--YDF(
-      //  buildCalcExpressionTermwise--YDF(\
-      //    topPadding\
-      //    ("+" upwardShifting)\
-      //    ("-" extraSpaceCausedByLineHeightAtTopOrBottom)
-      //  )
-      //)
-      //log--YDF(
-      //  buildCalcExpressionTermwise--YDF(\
-      //    topPadding\
-      //    ("+" upwardShifting)\
-      //    ("-" extraSpaceCausedByLineHeightAtTopOrBottom)
-      //  )
-      //)
-      //
-      //padding-top: \
-      //    buildCalcExpressionTermwise--YDF(\
-      //      topPadding\
-      //      ("+" upwardShifting)\
-      //      ("-" extraSpaceCausedByLineHeightAtTopOrBottom)
-      //    )
-      //
-      //padding-bottom: \
-      //    buildCalcExpressionTermwise--YDF(\
-      //      bottomPadding\
-      //      ("+" upwardShifting)\
-      //      ("-" extraSpaceCausedByLineHeightAtTopOrBottom)
-      //    )
-
-
-      padding-top: topPadding1
-      padding-bottom: bottomPadding1
+      padding-bottom: \
+          buildCalcExpressionTermwise--YDF(\
+            bottomPadding\
+            ("+" upwardShifting)\
+            ("-" extraSpaceCausedByLineHeightAtTopOrBottom)
+          )
 
     else if compoundParameter.mustApplyNegativeMarginsToRootElement
 

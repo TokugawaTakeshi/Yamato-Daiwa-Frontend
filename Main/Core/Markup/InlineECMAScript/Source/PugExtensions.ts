@@ -470,11 +470,3 @@ export { RoutingEmulator } from "./PugExtensions/RoutingEmulator";
 /* ┅┅┅ Assets ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 export { textOverflowSafetyTest } from "./PugExtensions/Assets/textOverflowSafetyTest";
 export { DummyImagesURIs } from "./PugExtensions/Assets/DummyImagesURIs";
-
-
-/* ━━━ Utils ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-/* eslint-disable n/no-unpublished-import -- The internal module. */
-export { replaceMarkdownBold } from "./../../../Logic/Utils/Markdown/replaceMarkdownBold";
-export { replaceMarkdownLink } from "./../../../Logic/Utils/Markdown/replaceMarkdownLink";
-/* eslint-enable n/no-unpublished-import */

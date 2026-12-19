@@ -57,6 +57,7 @@ export { Blockquote } from "../../../GUI_Components/Typography/Blockquote/Blockq
 export { InformationSourceReference } from
     "../../../GUI_Components/Typography/InformationSourceReference/InformationSourceReference.markup";
 export { QuestionAndAnswerBox } from "../../../GUI_Components/Typography/QuestionAndAnswerBox/QuestionAndAnswerBox.markup";
+export { Table } from "../../../GUI_Components/Typography/Table/Table.markup";
 
 /* ┅┅┅ Viewers ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
 export { CodeViewer } from "../../../GUI_Components/Viewers/Code/CodeViewer.markup";

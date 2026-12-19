@@ -1,4 +1,5 @@
 const YamatoDaiwaStyleGuides = require("@yamato-daiwa/style_guides/ECMAScript");
+const { setBrowserJS_Scope, setNodeJS_Scope } = require("@yamato-daiwa/style_guides/ESLintUtils");
 
 
 module.exports = [
@@ -14,6 +15,18 @@ module.exports = [
   },
 
   ...YamatoDaiwaStyleGuides,
+
+  setBrowserJS_Scope([
+    "Animations/**",
+    "GUI_Components/**",
+    "Logic/**",
+    "Markup/InlineECMAScript/Source/**",
+    "Workbenches/**"
+  ]),
+
+  setNodeJS_Scope([
+    "Markup/InlineECMAScript/PugAuxiliariesOutputFileGenerator.ts"
+  ]),
 
   /* Not actual for Browser JavaScript. */
   {

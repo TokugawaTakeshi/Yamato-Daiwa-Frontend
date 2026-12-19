@@ -61,6 +61,7 @@ include Markup/InlineECMAScript/GUI_ComponentsRequirements.generated.pug
     Blockquote: Blockquote__YDF,
     InformationSourceReference: InformationSourceReference__YDF,
     QuestionAndAnswerBox: QuestionAndAnswerBox__YDF,
+    Table: Table__YDF,
 
     /* ━━━ Viewers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
     CodeViewer: CodeViewer__YDF,
@@ -74,9 +75,6 @@ include Markup/InlineECMAScript/GUI_ComponentsRequirements.generated.pug
     //- [ Theory ] `global` is actual for "gulp-pug" with Pug 3, while `globalThis` for `pug-plugin` for Webpack.
     global ?? globalThis
   ).__YDF_GUI_COMPONENTS_REQUIREMENTS__;
-
-include GUI_Components/_Auxiliaries/ComponentsAuxiliaries.pug
-include GUI_Components/Controls/ValidatableControlShell/ValidatableControlShell.pug
 
 
 include GUI_Components/Controls/Accordion/Accordion.pug
@@ -98,6 +96,7 @@ include GUI_Components/Controls/Pagination/Pagination.pug
 include GUI_Components/Controls/RadioButton/RadioButton.pug
 include GUI_Components/Controls/SearchBox/SearchBox.pug
 include GUI_Components/Controls/Tabs/Tabs.pug
+include GUI_Components/Controls/ValidatableControlShell/ValidatableControlShell.pug
 
 include GUI_Components/Controls/Validatables/Checkbox/Checkbox.pug
 include GUI_Components/Controls/Validatables/ComboBox/ComboBox.pug

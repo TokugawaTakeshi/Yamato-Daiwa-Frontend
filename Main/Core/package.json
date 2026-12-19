@@ -49,14 +49,14 @@
     "@yamato-daiwa/es-extensions-browserjs": "~1.9.0"
   },
   "devDependencies": {
-    "@types/node": "24.13.6",
+    "@types/node": "26.6.12",
     "@types/prismjs": "1.26.6",
-    "@yamato-daiwa/automation": "0.10.1",
-    "@yamato-daiwa/es-extensions": "1.9.5",
-    "@yamato-daiwa/es-extensions-browserjs": "1.9.5",
-    "@yamato-daiwa/style_guides": "0.16.2",
-    "rimraf": "6.1.4",
-    "tsx": "4.23.15",
+    "@yamato-daiwa/automation": "0.11.0-alpha.0",
+    "@yamato-daiwa/es-extensions": "1.9.6",
+    "@yamato-daiwa/es-extensions-browserjs": "1.9.6",
+    "@yamato-daiwa/style_guides": "0.17.0-alpha.4",
+    "rimraf": "6.1.5",
+    "tsx": "4.23.16",
     "typescript": "6.0.3"
   },
   "scripts": {
@@ -83,7 +83,8 @@
     "pngquant-bin@6.0.1": true,
     "vnu-jar@26.3.10": true,
     "esbuild": true,
-    "puppeteer@25.16.0": true
+    "puppeteer@25.16.0": true,
+    "nodemon@2.0.18": true
   },
   "funding": "https://github.com/TokugawaTakeshi/Yamato-Daiwa-Frontend?sponsor=1"
 }

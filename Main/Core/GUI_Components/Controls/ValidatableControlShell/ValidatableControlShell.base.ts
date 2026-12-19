@@ -85,11 +85,10 @@ export abstract class ValidatableControlShell {
 
   /** @description May be computed but must be hardcoded to make CSS classes shortening available. */
   public static readonly geometricVariationsCSS_Classes: { [geometricVariationValue: string]: string; } =
-      {
-        [ValidatableControlShell.GeometricVariations.regular]: "ValidatableControlShell--YDF__RegularGeometricVariation",
-        [ValidatableControlShell.GeometricVariations.stickyNoteLike]:
-            "ValidatableControlShell--YDF__StickyNoteLikeGeometricVariation"
-      };
+    {
+      [ValidatableControlShell.GeometricVariations.regular]: "ValidatableControlShell--YDF__RegularGeometricVariation",
+      [ValidatableControlShell.GeometricVariations.small]: "ValidatableControlShell--YDF__SmallGeometricVariation"
+    };
 
   public static defineGeometricVariations(
     definitions:

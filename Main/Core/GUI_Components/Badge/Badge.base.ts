@@ -38,7 +38,7 @@ export abstract class Badge {
   public static readonly geometricVariationsCSS_Classes: { [geometricVariationValue: string]: string; } =
       {
         [Badge.GeometricVariations.regular]: "Badge--YDF__RegularGeometricVariation",
-        [Badge.GeometricVariations.stickyNoteLike]: "Badge--YDF__StickyNoteLikeGeometricVariation"
+        [Badge.GeometricVariations.small]: "Badge--YDF__SmallGeometricVariation"
       };
 
   public static defineGeometricVariations(

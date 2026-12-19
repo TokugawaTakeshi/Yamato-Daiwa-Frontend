@@ -70,16 +70,22 @@ export abstract class Button {
 
   /* ┅┅┅ Decoration ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   /* ╍╍╍ Variations ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
-  public static readonly DecorativeVariations: Button.DecorativeVariations = {
-    regular: "REGULAR",
-    accented: "ACCENTED",
-    danger: "DANGER",
-    linkLike: "LINK_LIKE"
-  };
+  public static readonly DecorativeVariations: Button.DecorativeVariations =
+      {
+        regular: "REGULAR",
+        accented: "ACCENTED",
+        danger: "DANGER",
+        linkLike: "LINK_LIKE"
+      };
 
   /** @description May be computed but must be hardcoded to make CSS classes shortening available. */
   public static decorativeVariationsCSS_Classes: { [decorativeVariationValue: string]: string; } =
-      { [Button.DecorativeVariations.regular]: "Button--YDF__RegularDecorativeVariation" };
+      {
+        [Button.DecorativeVariations.regular]: "Button--YDF__RegularDecorativeVariation",
+        [Button.DecorativeVariations.accented]: "Button--YDF__AccentedDecorativeVariation",
+        [Button.DecorativeVariations.danger]: "Button--YDF__DangerDecorativeVariation",
+        [Button.DecorativeVariations.linkLike]: "Button--YDF__LinkLikeDecorativeVariation"
+      };
 
   public static defineDecorativeVariations(
     definitions: YDF_Component.CustomDecorativeVariationDefinition

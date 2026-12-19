@@ -94,7 +94,8 @@ export abstract class TextBox {
   public static readonly geometricVariationsCSS_Classes: { [geometricVariationValue: string]: string; } =
       {
         [TextBox.GeometricVariations.regular]: "TextBox--YDF__RegularGeometricVariation",
-        [TextBox.GeometricVariations.small]: "TextBox--YDF__SmallGeometricVariation"
+        [TextBox.GeometricVariations.small]: "TextBox--YDF__SmallGeometricVariation",
+        [TextBox.GeometricVariations.labelLike]: "TextBox--YDF__LabelLikeGeometricVariation"
       };
 
   public static defineGeometricVariations(
@@ -146,7 +147,10 @@ export abstract class TextBox {
 
   /** @description May be computed but must be hardcoded to make CSS classes shortening available. */
   public static readonly decorativeVariationsCSS_Classes: { [decorativeVariationValue: string]: string; } =
-      { [TextBox.DecorativeVariations.veryCatchyBright]: "TextBox--YDF__RegularDecorativeVariation" };
+      {
+        [TextBox.DecorativeVariations.regular]: "TextBox--YDF__RegularDecorativeVariation",
+        [TextBox.DecorativeVariations.labelLike]: "TextBox--YDF__LabelLikeDecorativeVariation"
+      };
 
   public static defineDecorativeVariations(
     definitions:

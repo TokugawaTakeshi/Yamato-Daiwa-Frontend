@@ -1,5 +1,3 @@
-// Main/Core/GUI_Components/Controls/Validatables/DropDownLists/Plain/DropDownList.pug
-
 //- [ Reference ] https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-both/
 mixin DropDownList--YDF(properties, statesSimulations)
 
@@ -110,7 +108,7 @@ mixin DropDownList--YDF(properties, statesSimulations)
     });
 
     /** @type { string } */
-    const INSTANCE_ID = DropDownList__YDF.generateComponentID();
+    const INSTANCE_ID = DropDownList__YDF.generateInstanceID();
 
     const {
 
@@ -172,7 +170,7 @@ mixin DropDownList--YDF(properties, statesSimulations)
     /** @type { ReadonlyArray<string> } */
     const rootElementModifierCSS_Classes =
 
-        DropDownList.getActualRootElementModifierCSS_Classes({
+        DropDownList__YDF.getActualRootElementModifierCSS_Classes({
           expanded,
           disabled,
           invalidInputHighlighting:

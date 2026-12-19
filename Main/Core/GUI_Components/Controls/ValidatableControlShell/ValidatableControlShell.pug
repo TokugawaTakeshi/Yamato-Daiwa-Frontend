@@ -1,3 +1,6 @@
+include ValidatableControlShellLocalizationIncludingStaticPreview.english.pug
+
+
 mixin ValidatableControlShell--YDF(properties, statesSimulations)
 
   -
@@ -105,7 +108,7 @@ mixin ValidatableControlShell--YDF(properties, statesSimulations)
     let formattedGuidance;
 
     if (YDF.isNotUndefined(guidance)) {
-      formattedGuidance = ValidatableControlShell.formatGuidance(guidance);
+      formattedGuidance = ValidatableControlShell__YDF.formatGuidance(guidance);
     }
 
     /** @type { ReadonlyArray<string> } */
@@ -147,36 +150,36 @@ mixin ValidatableControlShell--YDF(properties, statesSimulations)
         if mustDisplayRequiredInputBadge
 
           +Badge--YDF({
-            valueLabel: ValidatableControlShell.localization.requirementBadges.required,
-            theme: ValidatableControlShell.selfAndChildrenComponentsThemesCorrespondence.badge[theme],
-            geometricVariation: ValidatableControlShell.selfAndChildrenComponentsGeometricVariationsCorrespondence.
+            valueLabel: ValidatableControlShell__YDF.localization.requirementBadges.required,
+            theme: ValidatableControlShell__YDF.selfAndChildrenComponentsThemesCorrespondence.badge[theme],
+            geometricVariation: ValidatableControlShell__YDF.selfAndChildrenComponentsGeometricVariationsCorrespondence.
                 badge[geometricVariation],
             geometricModifiers: [ Badge__YDF.GeometricModifiers.pillShape ],
-            decorativeVariation: ValidatableControlShell.selfAndChildrenComponentsDecorativeVariationsCorrespondence.
+            decorativeVariation: ValidatableControlShell__YDF.selfAndChildrenComponentsDecorativeVariationsCorrespondence.
                 requiredInputBadge[decorativeVariation]
           }).ValidatableControlShell--YDF-Badge.ValidatableControlShell--YDF-Badge__Required
 
         else if mustDisplayOptionalInputBadge
 
           +Badge--YDF({
-            valueLabel: ValidatableControlShell.localization.requirementBadges.optional,
-            theme: ValidatableControlShell.selfAndChildrenComponentsThemesCorrespondence.badge[theme],
-            geometricVariation: ValidatableControlShell.selfAndChildrenComponentsGeometricVariationsCorrespondence.
+            valueLabel: ValidatableControlShell__YDF.localization.requirementBadges.optional,
+            theme: ValidatableControlShell__YDF.selfAndChildrenComponentsThemesCorrespondence.badge[theme],
+            geometricVariation: ValidatableControlShell__YDF.selfAndChildrenComponentsGeometricVariationsCorrespondence.
                 badge[geometricVariation],
             geometricModifiers: [ Badge__YDF.GeometricModifiers.pillShape ],
-            decorativeVariation: ValidatableControlShell.selfAndChildrenComponentsDecorativeVariationsCorrespondence.
+            decorativeVariation: ValidatableControlShell__YDF.selfAndChildrenComponentsDecorativeVariationsCorrespondence.
                 optionalInputBadge[decorativeVariation]
           }).ValidatableControlShell--YDF-Badge.ValidatableControlShell--YDF-Badge__Optional
 
         else if mustAddInvisibleBadgeForHeightEqualizingWhenNoBadge
 
           +Badge--YDF({
-            valueLabel: ValidatableControlShell.localization.requirementBadges[ required ? "required" : "optional" ],
-            theme: ValidatableControlShell.selfAndChildrenComponentsThemesCorrespondence.badge[theme],
-            geometricVariation: ValidatableControlShell.selfAndChildrenComponentsGeometricVariationsCorrespondence.
+            valueLabel: ValidatableControlShell__YDF.localization.requirementBadges[ required ? "required" : "optional" ],
+            theme: ValidatableControlShell__YDF.selfAndChildrenComponentsThemesCorrespondence.badge[theme],
+            geometricVariation: ValidatableControlShell__YDF.selfAndChildrenComponentsGeometricVariationsCorrespondence.
                 badge[geometricVariation],
             geometricModifiers: [ Badge__YDF.GeometricModifiers.pillShape ],
-            decorativeVariation: ValidatableControlShell.selfAndChildrenComponentsDecorativeVariationsCorrespondence.
+            decorativeVariation: ValidatableControlShell__YDF.selfAndChildrenComponentsDecorativeVariationsCorrespondence.
                 optionalInputBadge[decorativeVariation]
           }).ValidatableControlShell--YDF-Badge.ValidatableControlShell--YDF-Badge__Invisible
 
@@ -198,7 +201,7 @@ mixin ValidatableControlShell--YDF(properties, statesSimulations)
     //- ━━━ (Non-asynchronous) Validations ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     if validationErrorsMessages === true
       ul.ValidatableControlShell--YDF-ValidationErrorsMessagesList
-        each sampleValidationErrorMessage in ValidatableControlShell.localization.sampleValidationErrorsMessages
+        each sampleValidationErrorMessage in ValidatableControlShell__YDF.localization.sampleValidationErrorsMessages
           li.ValidatableControlShell--YDF-ValidationErrorsMessagesList-Item= sampleValidationErrorMessage
 
     else if Array.isArray(validationErrorsMessages) && validationErrorsMessages.length > 0
@@ -225,7 +228,7 @@ mixin ValidatableControlShell--YDF(properties, statesSimulations)
 
         -
           const _asynchronousValidationsStatuses = asynchronousValidationsStatuses === true ?
-              ValidatableControlShell.localization.sampleAsynchronousValidationsStatuses : asynchronousValidationsStatuses;
+              ValidatableControlShell__YDF.localization.sampleAsynchronousValidationsStatuses : asynchronousValidationsStatuses;
 
         each asynchronousValidationsStatus in _asynchronousValidationsStatuses
 
@@ -322,7 +325,7 @@ mixin ValidatableControlShell--YDF-LoadingPlaceholder(properties)
       parameterNumber: 1,
       parameterName: "properties",
       parameterPropertiesSpecification: ValidatableControlShell__YDF.loadingPlaceholderPropertiesSpecification,
-      mixinName: `${ ValidatableControlShell.CSS_NAMESPACE }-LoadingPlaceholder`
+      mixinName: `ValidatableControlShell--YDF-LoadingPlaceholder`
     });
 
     /** @type { ReadonlyArray<string> } */

@@ -248,7 +248,7 @@ export abstract class DropDownList extends DropDownListBase {
       undefinedValueSubstitution: DropDownList.GeometricVariations.regular,
       isNullForbidden: true,
       allowedAlternatives: Object.
-          entries(DropDownList.DecorativeVariations).
+          entries(DropDownList.GeometricVariations).
           map(
             ([ key, value ]: Readonly<[ string, string ]>): Readonly<{ key: string; value: string; }> =>
                 ({ key: `DateTimePicker.DecorativeVariations.${ key }`, value })
