@@ -1,0 +1,137 @@
+include Markup/InlineECMAScript/GUI_ComponentsRequirements.generated.pug
+
+-
+
+  const {
+
+    /* ━━━ GUI Components ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    AdmonitionBlock: AdmonitionBlock__YDF,
+    Badge: Badge__YDF,
+    BlockingLoadingOverlay: BlockingLoadingOverlay__YDF,
+
+    /* ┅┅┅ Controls ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+    Accordion: Accordion__YDF,
+    Breadcrumb: Breadcrumb__YDF,
+
+    /* ╍╍╍ Buttons ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    Button: Button__YDF,
+    ClosingButton: ClosingButton__YDF,
+    HamburgerMenuButton: HamburgerMenuButton__YDF,
+
+    /* ╍╍╍ Chip ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    Chip: Chip__YDF,
+
+    /* ╍╍╍ Menus ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    DrawerMenu: DrawerMenu__YDF,
+    MenuList: MenuList__YDF,
+
+    /* ╍╍╍ Modal Dialogs ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    ModalDialog: ModalDialog__YDF,
+
+    /* ╍╍╍ Pagination ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    Pagination: Pagination__YDF,
+
+    /* ╍╍╍ Radio Button ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    RadioButton: RadioButton__YDF,
+
+    /* ╍╍╍ Search Box ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    SearchBox: SearchBox__YDF,
+
+    /* ╍╍╍ Validatable Control Shell ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    ValidatableControlShell: ValidatableControlShell__YDF,
+
+    /* ╍╍╍ Validatables ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍ */
+    Checkbox: Checkbox__YDF,
+    ComboBox: ComboBox__YDF,
+    DateTimePicker: DateTimePicker__YDF,
+    DropDownList: DropDownList__YDF,
+    FilesUploader: FilesUploader__YDF,
+    NumberBox: NumberBox__YDF,
+    RadioButtonsGroup: RadioButtonsGroup__YDF,
+    TextBox: TextBox__YDF,
+
+
+    /* ┅┅┅ Loading Indicator ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+    LoadingIndicator: LoadingIndicator__YDF,
+
+    /* ┅┅┅ Snackbar ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+    Snackbar: Snackbar__YDF,
+
+    /* ┅┅┅ Typography ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
+    Blockquote: Blockquote__YDF,
+    InformationSourceReference: InformationSourceReference__YDF,
+    QuestionAndAnswerBox: QuestionAndAnswerBox__YDF,
+
+    /* ━━━ Viewers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    CodeViewer: CodeViewer__YDF,
+    SingleImageViewer: SingleImageViewer__YDF,
+
+    /* ━━━ Auxiliaries ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    AsynchronousValidations: AsynchronousValidations__YDF,
+    YDF_ComponentsCoordinator
+
+  } = (
+    //- [ Theory ] `global` is actual for "gulp-pug" with Pug 3, while `globalThis` for `pug-plugin` for Webpack.
+    global ?? globalThis
+  ).__YDF_GUI_COMPONENTS_REQUIREMENTS__;
+
+include GUI_Components/_Auxiliaries/ComponentsAuxiliaries.pug
+include GUI_Components/Controls/ValidatableControlShell/ValidatableControlShell.pug
+
+
+include GUI_Components/Controls/Accordion/Accordion.pug
+include GUI_Components/AdmonitionBlock/AdmonitionBlock.pug
+include GUI_Components/Badge/Badge.pug
+include GUI_Components/BlockingLoadingOverlay/BlockingLoadingOverlay.pug
+
+include GUI_Components/Controls/Breadcrumb/Breadcrumb.pug
+include GUI_Components/Controls/Buttons/Closing/ClosingButton.pug
+include GUI_Components/Controls/Buttons/HamburgerMenu/HamburgerMenuButton.pug
+include GUI_Components/Controls/Buttons/Plain/Button.pug
+
+include GUI_Components/Controls/Chip/Chip.pug
+include GUI_Components/Controls/Menus/Drawer/DrawerMenu.pug
+include GUI_Components/Controls/Menus/List/MenuList.pug
+include GUI_Components/Controls/ModalDialogs/Common/ModalDialog.pug
+include GUI_Components/Controls/ModalDialogs/Confirmation/ConfirmationModalDialog.pug
+include GUI_Components/Controls/Pagination/Pagination.pug
+include GUI_Components/Controls/RadioButton/RadioButton.pug
+include GUI_Components/Controls/SearchBox/SearchBox.pug
+include GUI_Components/Controls/Tabs/Tabs.pug
+
+include GUI_Components/Controls/Validatables/Checkbox/Checkbox.pug
+include GUI_Components/Controls/Validatables/ComboBox/ComboBox.pug
+include GUI_Components/Controls/Validatables/DateTimePicker/DateTimePicker.pug
+include GUI_Components/Controls/Validatables/DropDownLists/Plain/DropDownList.pug
+include GUI_Components/Controls/Validatables/DropDownLists/Language/LanguageDropDownList.pug
+include GUI_Components/Controls/Validatables/FilesUploader/FilesUploader.pug
+include GUI_Components/Controls/Validatables/NumberBox/NumberBox.pug
+include GUI_Components/Controls/Validatables/RadioButtonsGroup/RadioButtonsGroup.pug
+include GUI_Components/Controls/Validatables/TextBox/TextBox.pug
+
+include GUI_Components/LoadingIndicator/LoadingIndicator.pug
+include GUI_Components/OverflowSafeSingleLineLabel/OverflowSafeSingleLineLabel.pug
+include GUI_Components/Popover/Popover.pug
+
+include GUI_Components/Prototyping/DummyLogoLink/DummyLogoLink.pug
+
+include GUI_Components/Snackbar/Snackbar.pug
+
+include GUI_Components/Testing/ThemesShowcase.pug
+
+include GUI_Components/Typography/ArticleAbstract/ArticleAbstract.pug
+include GUI_Components/Typography/ConsoleOutput/ConsoleOutput.pug
+include GUI_Components/Typography/CodeListing/CodeListing.pug
+include GUI_Components/Typography/Footnote/Footnote.pug
+include GUI_Components/Typography/Heading/Heading.pug
+include GUI_Components/Typography/InformationSourceReference/InformationSourceReference.pug
+include GUI_Components/Typography/Blockquote/Blockquote.pug
+include GUI_Components/Typography/ImprovedList/ImprovedList.pug
+include GUI_Components/Typography/Link/Link.pug
+include GUI_Components/Typography/LinksCardsFlow/LinksCardsFlow.pug
+include GUI_Components/Typography/QuestionAndAnswerBox/QuestionAndAnswerBox.pug
+include GUI_Components/Typography/Table/Table.pug
+
+include GUI_Components/Viewers/Code/CodeViewer.pug
+include GUI_Components/Viewers/SingleImage/SingleImageViewer.pug
+include GUI_Components/Viewers/WebPageViewer/WebPageViewer.pug

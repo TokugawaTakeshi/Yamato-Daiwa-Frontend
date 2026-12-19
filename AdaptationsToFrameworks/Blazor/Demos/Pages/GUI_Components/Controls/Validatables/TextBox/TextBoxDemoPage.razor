@@ -1,0 +1,20 @@
+﻿@page "/gui_components/controls/validatables/text_box"
+
+@using YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.TextBox
+
+
+<HeadContent>
+  <link 
+    rel="stylesheet" 
+    href="@Assets["css/TextBoxGalleryPage.css"]" 
+  />
+</HeadContent>
+
+
+<TextBox
+  label="Test"
+  guidance="Guidance"
+  payload=@samplePayload
+  validityHighlightingActivationMode=@TextBox.ValidityHighlightingActivationModes.immediate
+  @ref=@sampleTextBox
+/>

@@ -1,0 +1,339 @@
+@page "/gui_components/badge"
+
+@using Demos.GUI_Components.ThemesShowcase;
+@using YamatoDaiwa.Frontend.GUI_Components.Badge
+@using YamatoDaiwa.Frontend.GUI_Components.Badge.LoadingPlaceholder
+@using YamatoDaiwa.Frontend.SVG_Icons.Calendar
+@using YamatoDaiwa.Frontend.Helpers
+
+
+<HeadContent>
+  <link 
+    rel="stylesheet" 
+    href="@Assets["css/BadgeGalleryPage.css"]" 
+  />
+</HeadContent>
+
+<div class="YDF_Gallery">
+
+  <h1 class=@CSS_Class.Join("Heading1", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+    Badge Component Demos
+  </h1>
+
+
+  @* ━━━ Minimal ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+  @if (partials.minimal) {
+    
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      Minimal
+    </h2>
+
+    <ThemesShowcase
+      themes=@typeof(Badge.StandardThemes)
+      themeKeyLabelPrefix=@BadgeDemoPage.THEME_KEY_LABEL_PREFIX
+      geometricVariations=@typeof(Badge.StandardGeometricVariations)
+      geometricVariationLabelPrefix=@BadgeDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+      decorativeVariations=@typeof(Badge.StandardDecorativeVariations)
+      decorativeVariationLabelPrefix=@BadgeDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+      decorativeVariationsWrapperAdditionalCSS_Classes=@([ "BadgeGallery-TwoColumnsTable" ])
+    >
+      <ComponentSlot>
+        <Badge
+          valueLabel="Value"
+          theme=@context.themeValue
+          geometricVariation=@context.geometricVariationValue
+          decorativeVariation=@context.decorativeVariationValue
+        />
+      </ComponentSlot>
+    </ThemesShowcase>
+    
+  }
+
+  
+  @* ━━━ Keys and Values ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+  @if (partials.keysAndValues) {
+    
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      Keys and Values
+    </h2>
+
+    <ThemesShowcase
+      themes=@typeof(Badge.StandardThemes)
+      themeKeyLabelPrefix=@BadgeDemoPage.THEME_KEY_LABEL_PREFIX
+      geometricVariations=@typeof(Badge.StandardGeometricVariations)
+      geometricVariationLabelPrefix=@BadgeDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+      decorativeVariations=@typeof(Badge.StandardDecorativeVariations)
+      decorativeVariationLabelPrefix=@BadgeDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+      decorativeVariationsWrapperAdditionalCSS_Classes=@([ "BadgeGallery-TwoColumnsTable" ])
+    >
+      <ComponentSlot>
+        <Badge
+          keyLabel="Key"
+          valueLabel="Value"
+          theme=@context.themeValue
+          geometricVariation=@context.geometricVariationValue
+          decorativeVariation=@context.decorativeVariationValue
+        />
+      </ComponentSlot>
+    </ThemesShowcase>
+    
+  }
+
+
+  @* ━━━ Long Labels ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+  @if (partials.longLabels) {
+    
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      Long Labels
+    </h2>
+
+    <div class="BadgeGallery-LinearFlow BadgeGallery-LinearFlow__LimitedChildrenMaximalWidth">
+      <Badge
+        keyLabel=@textOverflowSafetyTest
+        valueLabel=@textOverflowSafetyTest
+        decorativeVariation=@Badge.StandardDecorativeVariations.achromaticPastel
+      />
+    </div>
+    
+  }
+
+
+  @* ━━━ Icons, Keys and Values ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+  @if (partials.iconsAndKeysAndValues) {
+    
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      Icons, Keys and Values
+    </h2>
+
+    <ThemesShowcase
+      themes=@typeof(Badge.StandardThemes)
+      themeKeyLabelPrefix=@BadgeDemoPage.THEME_KEY_LABEL_PREFIX
+      geometricVariations=@typeof(Badge.StandardGeometricVariations)
+      geometricVariationLabelPrefix=@BadgeDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+      decorativeVariations=@typeof(Badge.StandardDecorativeVariations)
+      decorativeVariationLabelPrefix=@BadgeDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+      decorativeVariationsWrapperAdditionalCSS_Classes=@([ "BadgeGallery-TwoColumnsTable" ])
+    >
+      <ComponentSlot>
+        <Badge
+          keyLabel="Date"
+          valueLabel=@stringifiedTodayDate
+          theme=@context.themeValue
+          geometricVariation=@context.geometricVariationValue
+          decorativeVariation=@context.decorativeVariationValue
+        >
+          <PrependedSVG_Icon>
+            <CalendarIcon__Time class="Badge--YDF-SVG_Icon"/>
+          </PrependedSVG_Icon>
+        </Badge>
+      </ComponentSlot>
+    </ThemesShowcase>
+    
+  }
+
+
+  @* ━━━ Icons and Values ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+  @if (partials.iconsAndValues) {
+    
+    <h2 class="Heading2">Icons and Values</h2>
+
+    <ThemesShowcase
+      themes=@typeof(Badge.StandardThemes)
+      themeKeyLabelPrefix=@BadgeDemoPage.THEME_KEY_LABEL_PREFIX
+      geometricVariations=@typeof(Badge.StandardGeometricVariations)
+      geometricVariationLabelPrefix=@BadgeDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+      decorativeVariations=@typeof(Badge.StandardDecorativeVariations)
+      decorativeVariationLabelPrefix=@BadgeDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+      decorativeVariationsWrapperAdditionalCSS_Classes=@([ "BadgeGallery-TwoColumnsTable" ])
+    >
+      <ComponentSlot>
+        <Badge
+          valueLabel=@stringifiedTodayDate
+          theme=@context.themeValue
+          geometricVariation=@context.geometricVariationValue
+          decorativeVariation=@context.decorativeVariationValue
+        >
+          <PrependedSVG_Icon>
+            <CalendarIcon__Time class="Badge--YDF-SVG_Icon"/>
+          </PrependedSVG_Icon>
+        </Badge>
+      </ComponentSlot>
+    </ThemesShowcase>
+    
+  }
+
+
+  @* ━━━ Geometric Modifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+  @if (mustRenderGeometricModifiersSection) {
+    
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      Geometric Modifiers
+    </h2>
+
+    @if (partials.pillShapeGeometricModifier) {
+      
+      @* ┅┅┅ Pill Shape ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
+      <h3 class=@CSS_Class.Join("Heading3", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+        Pill Shape
+      </h3>
+
+      <ThemesShowcase
+        themes=@typeof(Badge.StandardThemes)
+        themeKeyLabelPrefix=@BadgeDemoPage.THEME_KEY_LABEL_PREFIX
+        geometricVariations=@typeof(Badge.StandardGeometricVariations)
+        geometricVariationLabelPrefix=@BadgeDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+        decorativeVariations=@typeof(Badge.StandardDecorativeVariations)
+        decorativeVariationLabelPrefix=@BadgeDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+        decorativeVariationsWrapperAdditionalCSS_Classes=@([ "BadgeGallery-TwoColumnsTable" ])
+      >
+        <ComponentSlot>
+          <Badge
+            keyLabel="Date"
+            valueLabel=@stringifiedTodayDate
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            geometricModifiers=@([ Badge.GeometricModifiers.pillShape ])
+            decorativeVariation=@context.decorativeVariationValue
+          >
+            <PrependedSVG_Icon>
+              <CalendarIcon__Time class="Badge--YDF-SVG_Icon"/>
+            </PrependedSVG_Icon>
+          </Badge>
+        </ComponentSlot>
+      </ThemesShowcase>
+      
+    }
+
+
+    @* ┅┅┅ Single Line ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
+    @if (partials.singleLineGeometricModifier) {
+
+      @* ┅┅┅ Pill Shape ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
+      <h3 class=@CSS_Class.Join("Heading3", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+        Single Line
+      </h3>
+
+      <div class="BadgeGallery-LinearFlow BadgeGallery-LinearFlow__LimitedChildrenMaximalWidth">
+        <Badge
+          keyLabel=@textOverflowSafetyTest
+          valueLabel=@textOverflowSafetyTest
+          geometricModifiers=@([ Badge.GeometricModifiers.singleLine ])
+          decorativeVariation=@Badge.StandardDecorativeVariations.achromaticPastel
+        />
+      </div>
+      
+    }
+    
+  }
+
+
+  @* ━━━ Decorative Modifiers ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+  @if (mustRenderDecorativeModifiersSection) {
+  
+    <h2 class=@CSS_Class.Join("Heading2", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+      Decorative Modifiers
+    </h2>
+
+    
+    @* ┅┅┅ Borders Disguising ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
+    @if (partials.bordersDisguisingDecorativeModifier) {
+      
+      <h3 class=@CSS_Class.Join("Heading3", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+        Borders Disguising
+      </h3>
+
+      <ThemesShowcase
+        themes=@typeof(Badge.StandardThemes)
+        themeKeyLabelPrefix=@BadgeDemoPage.THEME_KEY_LABEL_PREFIX
+        geometricVariations=@typeof(Badge.StandardGeometricVariations)
+        geometricVariationLabelPrefix=@BadgeDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+        decorativeVariations=@typeof(Badge.StandardDecorativeVariations)
+        decorativeVariationLabelPrefix=@BadgeDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+        decorativeVariationsWrapperAdditionalCSS_Classes=@([ "BadgeGallery-TwoColumnsTable" ])
+      >
+        <ComponentSlot>
+          <Badge
+            keyLabel="Date"
+            valueLabel=@stringifiedTodayDate
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+            decorativeModifiers=@([ Badge.DecorativeModifiers.bordersDisguising ])
+          >
+            <PrependedSVG_Icon>
+              <CalendarIcon__Time class="Badge--YDF-SVG_Icon"/>
+            </PrependedSVG_Icon>
+          </Badge>
+        </ComponentSlot>
+      </ThemesShowcase>
+      
+    }
+
+
+    @* ┅┅┅ No Background ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ *@
+    @if (partials.noBackgroundDecorativeModifier) {
+      
+      <h3 class=@CSS_Class.Join("Heading3", mustVisuallyHideAllHeadings ? "YDF_Gallery-InvisibleHeading" : null)>
+        No Background
+      </h3>
+
+      <ThemesShowcase
+        themes=@typeof(Badge.StandardThemes)
+        themeKeyLabelPrefix=@BadgeDemoPage.THEME_KEY_LABEL_PREFIX
+        geometricVariations=@typeof(Badge.StandardGeometricVariations)
+        geometricVariationLabelPrefix=@BadgeDemoPage.GEOMETRIC_VARIATION_KEY_LABEL_PREFIX
+        decorativeVariations=@typeof(Badge.StandardDecorativeVariations)
+        decorativeVariationLabelPrefix=@BadgeDemoPage.DECORATIVE_VARIATION_KEY_LABEL_PREFIX
+        decorativeVariationsWrapperAdditionalCSS_Classes=@([ "BadgeGallery-TwoColumnsTable" ])
+      >
+        <ComponentSlot>
+          <Badge
+            keyLabel="Date"
+            valueLabel=@stringifiedTodayDate
+            theme=@context.themeValue
+            geometricVariation=@context.geometricVariationValue
+            decorativeVariation=@context.decorativeVariationValue
+            decorativeModifiers=@([ Badge.DecorativeModifiers.noBackground ])
+          >
+            <PrependedSVG_Icon>
+              <CalendarIcon__Time class="Badge--YDF-SVG_Icon"/>
+            </PrependedSVG_Icon>
+          </Badge>
+        </ComponentSlot>
+      </ThemesShowcase>
+      
+    }
+    
+  }
+
+
+  @* ━━━ Loading Placeholder ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ *@
+  @if (partials.loadingPlaceholder) {
+      
+    <h2 class="Heading2">Loading Placeholder</h2>
+
+    <div class="BadgeGallery-LinearFlow">
+
+      <BadgeLoadingPlaceholder
+        geometricVariation=@Badge.StandardGeometricVariations.regular
+      />
+
+      <BadgeLoadingPlaceholder
+        geometricVariation=@Badge.StandardGeometricVariations.regular
+        geometricModifiers=@([ Badge.GeometricModifiers.pillShape ])
+      />
+
+      <BadgeLoadingPlaceholder
+        geometricVariation=@Badge.StandardGeometricVariations.small
+      />
+
+      <BadgeLoadingPlaceholder
+        geometricVariation=@Badge.StandardGeometricVariations.small
+        geometricModifiers=@([ Badge.GeometricModifiers.pillShape ])
+      />
+
+    </div>
+    
+  }
+
+</div>

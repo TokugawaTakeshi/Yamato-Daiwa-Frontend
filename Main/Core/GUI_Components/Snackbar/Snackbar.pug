@@ -1,0 +1,100 @@
+mixin Snackbar--YDF(properties, statesSimulations)
+
+  -
+
+    const {
+
+      /** @type { string | undefined } */
+      textOrHTML,
+
+      /**
+       * @type { Snackbar.Positions }
+       * @default { Snackbar.Positions.topMiddle }
+       * */
+      position,
+
+      /**
+       * @type { string }
+       * @default Snackbar__YDF.Themes.regular
+       * */
+      theme,
+
+      /**
+       * @type { boolean }
+       * @default Snackbar__YDF.areThemesCSS_ClassesCommon
+       */
+      areThemesCSS_ClassesCommon,
+
+      /**
+       * @type { string }
+       * @default Snackbar__YDF.GeometricVariations.regular
+       */
+      geometricVariation,
+
+      /** @type { string } */
+      decorativeVariation
+
+    } =
+
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: properties,
+          parameterNumber: 1,
+          parameterName: "properties",
+          parameterPropertiesSpecification: Snackbar__YDF.propertiesSpecification,
+          mixinName: "Snackbar--YDF"
+        });
+
+    const {
+
+      /**
+       * @type { boolean }
+       * @default false
+       * */
+      mounted,
+
+      /**
+       * @type { boolean }
+       * @default false
+       * */
+      hidden
+
+    } =
+
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: statesSimulations,
+          parameterNumber: 2,
+          parameterName: "statesSimulations",
+          parameterPropertiesSpecification: Snackbar__YDF.statesSimulationsSpecification,
+          mixinName: "Snackbar--YDF"
+        });
+
+    const rootElementModifierCSS_Classes =
+
+        Snackbar__YDF.getActualRootElementModifierCSS_Classes({
+          position,
+          hidden,
+          theme,
+          areThemesCSS_ClassesCommon,
+          geometricVariation,
+          decorativeVariation
+        });
+
+  //- [ Reference ] https://www.magentaa11y.com/checklist-web/toast-snackbar/
+
+  if mounted
+
+    .Snackbar--YDF&attributes(attributes)(
+      class=rootElementModifierCSS_Classes
+      role="status"
+      aria-live="assertive"
+      hidden=hidden
+    )
+
+      +ExclamationMark__Circled__Filled--YDF_Icon.Snackbar--YDF-SVG_Icon
+
+      p.Snackbar--YDF-Message!= textOrHTML
+
+      button.Snackbar--YDF-DismissingButton(
+        type="button"
+        aria-label=Snackbar__YDF.localization.dismissingButton.accessibilityGuidance
+      ): +MultiplicationSign__Boxed__Filled--YDF_Icon.Snackbar--YDF-DismissingButton-Icon

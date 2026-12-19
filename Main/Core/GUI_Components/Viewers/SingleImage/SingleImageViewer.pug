@@ -1,0 +1,239 @@
+mixin SingleImageViewer--YDF(properties, statesSimulations)
+
+  -
+
+    const {
+
+      /** @type { string | undefined } */
+      imageURI,
+
+      /** @type {
+       *   ReadonlyArray<
+       *     Readonly<{
+       *       isMain: boolean;
+       *       URI: string;
+       *       minimalViewportsWidth__pixels?: number;
+       *       maximalViewportWidth__pixels?: number;
+       *     }>
+       *   > | undefined
+       * } */
+      imagesSet,
+
+      /** @type { string } */
+      imageAlternateText,
+
+      /**
+       * @type { boolean }
+       * @default { false }
+       * */
+      fullScreenView,
+
+      /** @type { string | undefined } */
+      aspectRatio,
+
+      /**
+       * @type { boolean }
+       * @default { false }
+       * */
+      autoAspectRatioByYDA,
+
+      /** @type { string | undefined } */
+      maximalWidth__anyValidCSS_Value,
+
+      /** @type { string | undefined } */
+      maximalHeight__anyValidCSS_Value,
+
+      /**
+       * @type { string }
+       * @default SingleImageViewer__YDF.Themes.regular
+       * */
+      theme,
+
+      /**
+       * @type { boolean }
+       * @default SingleImageViewer__YDF.areThemesCSS_ClassesCommon
+       */
+      areThemesCSS_ClassesCommon,
+
+      /**
+       * @type { string }
+       * @default SingleImageViewer__YDF.GeometricVariations.regular
+       */
+      geometricVariation,
+
+      /**
+       * @type { string }
+       * @default SingleImageViewer__YDF.GeometricVariations.regular
+       */
+      decorativeVariation
+
+    } =
+
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: properties,
+          parameterNumber: 1,
+          parameterName: "properties",
+          parameterPropertiesSpecification: SingleImageViewer__YDF.propertiesSpecification,
+          mixinName: "SingleImageViewer--YDF"
+        });
+
+    const {
+
+      /**
+       * @type { boolean }
+       * @default { false }
+       * */
+      fullScreenMode
+
+    } =
+
+        YDF.processObjectTypeParameterOfPugMixin({
+          rawParameter: statesSimulations,
+          parameterNumber: 2,
+          parameterName: "statesSimulations",
+          parameterPropertiesSpecification: SingleImageViewer__YDF.statesSimulationsSpecification,
+          mixinName: SingleImageViewer__YDF.CSS_NAMESPACE
+        });
+
+
+    /** @type { Readonly<{ [CSS_Key: string]: string }> } */
+    const individualStyles = {
+      ...YDF.isString(aspectRatio) ? { "aspect-ratio": aspectRatio }  : null,
+      ...YDF.isNonEmptyString(maximalWidth__anyValidCSS_Value) ? { "max-width": maximalWidth__anyValidCSS_Value } : null,
+      ...YDF.isNonEmptyString(maximalHeight__anyValidCSS_Value) ? { "max-height": maximalHeight__anyValidCSS_Value } : null
+    };
+
+    /** @type { Array<string> } */
+    const rootElementModifierCSS_Classes =
+
+        SingleImageViewer__YDF.getActualRootElementModifierCSS_Classes({
+          theme,
+          areThemesCSS_ClassesCommon,
+          geometricVariation,
+          decorativeVariation
+        });
+
+    /** @type { string } */
+    let mainImageURI;
+
+
+  .SingleImageViewer--YDF&attributes(attributes)(
+    data-has_full_screen_view__ydf=fullScreenView
+    class=rootElementModifierCSS_Classes
+  )
+
+    if fullScreenView
+
+      .SingleImageViewer--YDF-ActionBar
+
+        +Button--YDF({
+          HTML_Type: Button__YDF.HTML_Types.regular,
+          geometricVariation: Button__YDF.GeometricVariations.small
+        }).SingleImageViewer--YDF-Button__FullScreenViewActivating
+          +FittingWithin--YDF_Icon.Button--YDF-SVG_Icon
+          span.Button--YDF-Label= SingleImageViewer__YDF.localization.buttons.fullScreenViewActivating.label
+
+
+    figure.SingleImageViewer--YDF-Figure
+
+      if imageURI
+
+        - mainImageURI = imageURI;
+
+        img.SingleImageViewer--YDF-Image(
+          src=imageURI
+          alt=imageAlternateText
+          style=individualStyles
+          data-yda-auto_aspect_ratio=autoAspectRatioByYDA
+        )
+
+      else
+
+        //- [ Theory ] The image could be narrower than below underlay thus underlay could be visible
+        picture.SingleImageViewer--YDF-Underlay
+
+          each image in imagesSet
+
+            -
+
+              if (image.isMain) {
+                mainImageURI = image.URI;
+              }
+
+              /** @type { string } */
+              const mediaAttributeValue =
+                [
+                  ...image.minimalViewportWidth__pixels ? [ `(min-width: ${ image.minimalViewportWidth__pixels }px)` ] : [],
+                  ...image.maximalViewportWidth__pixels ? [ `(max-width: ${ image.maximalViewportWidth__pixels }px)` ] : []
+                ].
+                    join(" and ");
+
+            source(
+              media=mediaAttributeValue
+              srcset=image.URI
+            )
+
+          img.SingleImageViewer--YDF-Image(
+            src=mainImageURI
+            alt=imageAlternateText
+          )
+
+      if block
+        figcaption.SingleImageViewer--YDF-Caption
+          block
+
+
+    if fullScreenView || fullScreenMode
+
+      .SingleImageViewer--YDF-ModalView&attributes({
+        class: [
+          ...fullScreenMode ? [] : [ "SingleImageViewer--YDF-ModalView__HiddenState" ]
+        ]
+      })
+
+        +Button--YDF({
+          HTML_Type: Button__YDF.HTML_Types.regular
+        }).SingleImageViewer--YDF-ModalView-UpperButton.SingleImageViewer--YDF-Button__FullScreenViewDeactivating
+          +MultiplicationSign--YDF_Icon.Button--YDF-SVG_Icon
+          span.Button--YDF-Label= SingleImageViewer__YDF.localization.buttons.fullScreenViewDeactivating.label
+
+        figure.SingleImageViewer--YDF-ModalView-PositioningWrapper
+          img.SingleImageViewer--YDF-ModalView-Image(
+            src=mainImageURI
+            alt=imageAlternateText
+            data-yda-auto_aspect_ratio=autoAspectRatioByYDA
+          )
+
+        .SingleImageViewer--YDF-ModalView-BottomActionBar
+
+          +Button--YDF({
+            HTML_Type: Button__YDF.HTML_Types.regular
+          }).SingleImageViewer--YDF-Button__ZoomingIn
+            +MagnifyingGlass--YDF_Icon.Button--YDF-SVG_Icon
+            span.Button--YDF-Label= SingleImageViewer__YDF.localization.buttons.zoomingIn.label
+
+          +Button--YDF({
+            HTML_Type: Button__YDF.HTML_Types.regular
+          }).SingleImageViewer--YDF-Button__ZoomingOut
+            +Shrinkage--YDF_Icon.Button--YDF-SVG_Icon
+            span.Button--YDF-Label= SingleImageViewer__YDF.localization.buttons.zoomingOut.label
+
+          //- Fitting by width
+          +Button--YDF({
+            HTML_Type: Button__YDF.HTML_Types.regular
+          }).SingleImageViewer--YDF-Button__WidthFitting
+            +FittingByWidth--YDF_Icon.Button--YDF-SVG_Icon
+            span.Button--YDF-Label= SingleImageViewer__YDF.localization.buttons.widthFitting.label
+
+          //- Fitting by height
+          +Button--YDF({
+            HTML_Type: Button__YDF.HTML_Types.regular
+          }).SingleImageViewer--YDF-Button__HeightFitting
+            +FittingByHeight--YDF_Icon.Button--YDF-SVG_Icon
+            span.Button--YDF-Label= SingleImageViewer__YDF.localization.buttons.heightFitting.label
+
+          +Button--YDF({
+            HTML_Type: Button__YDF.HTML_Types.regular
+          }).SingleImageViewer--YDF-Button__FullFitting
+            +FittingWithin--YDF_Icon.Button--YDF-SVG_Icon
+            span.Button--YDF-Label= SingleImageViewer__YDF.localization.buttons.fitting.label
